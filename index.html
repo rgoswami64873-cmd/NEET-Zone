@@ -232,7 +232,10 @@
           <span>🌲</span>
           <span id="headerForestCount" class="text-[11px] font-extrabold">0</span>
         </button>
-        <button onclick="openSettingsModal()" title="Portal Settings & Exam Date" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs hover:border-emerald-500/40 transition">
+        <a href="https://t.me/neetaspirants126" target="_blank" rel="noopener noreferrer" title="Telegram Channel & Direct Contact" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-500 dark:text-sky-400 flex items-center justify-center text-sm hover:bg-sky-500/25 transition">
+          <i class="fa-brands fa-telegram"></i>
+        </a>
+        <button onclick="openSettingsModal()" title="Portal Settings & Admin Inbox" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs hover:border-emerald-500/40 transition">
           <i class="fa-solid fa-gear"></i>
         </button>
         <button onclick="toggleTheme()" id="themeBtn" title="Switch Dark / Light" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-amber-400 flex items-center justify-center text-xs hover:border-emerald-500/40 transition">
@@ -795,6 +798,9 @@
           <span id="runnerTestTitle" class="text-[11px] font-bold text-slate-400 truncate">Mock Test</span>
           <div class="flex items-center gap-2">
             <span id="runnerTranslateStatus" class="hidden text-[10px] font-bold text-cyan-400 animate-pulse">Translating to Hindi...</span>
+            <button onclick="openReportFromRunner()" title="Report Wrong Answer or Typo" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 dark:text-rose-400 text-[11px] font-extrabold transition">
+              <i class="fa-solid fa-flag mr-1"></i>Report
+            </button>
             <button onclick="toggleBookmarkCurrentQ()" id="runnerBookmarkBtn" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 text-[11px] font-extrabold">
               <i class="fa-regular fa-bookmark mr-1"></i>Save Q
             </button>
@@ -1092,12 +1098,19 @@
         </button>
       </div>
 
-      <!-- Subject Filter Pills -->
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button onclick="setFlashcardSubject('All')" data-fcsub="All" class="fc-sub-btn px-3 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-navy-950">All</button>
-        <button onclick="setFlashcardSubject('Biology')" data-fcsub="Biology" class="fc-sub-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-navy-800">Biology</button>
-        <button onclick="setFlashcardSubject('Chemistry')" data-fcsub="Chemistry" class="fc-sub-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-navy-800">Chemistry</button>
-        <button onclick="setFlashcardSubject('Physics')" data-fcsub="Physics" class="fc-sub-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-navy-800">Physics</button>
+      <!-- Subject Filter Pills + Instant Keyword Search -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="setFlashcardSubject('All')" data-fcsub="All" class="fc-sub-btn px-3 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-navy-950">All</button>
+          <button onclick="setFlashcardSubject('Biology')" data-fcsub="Biology" class="fc-sub-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-navy-800">Biology</button>
+          <button onclick="setFlashcardSubject('Chemistry')" data-fcsub="Chemistry" class="fc-sub-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-navy-800">Chemistry</button>
+          <button onclick="setFlashcardSubject('Physics')" data-fcsub="Physics" class="fc-sub-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-navy-800">Physics</button>
+        </div>
+        <div class="relative flex-1 min-w-[160px] max-w-xs">
+          <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400"></i>
+          <input id="fcSearchInput" type="text" oninput="setFlashcardSearch(this.value)" placeholder="Search cards (e.g. DNA, Optics, pH)..."
+            class="w-full pl-7 pr-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-[11px] font-semibold outline-none focus:border-emerald-500" />
+        </div>
       </div>
 
       <div class="max-w-xl mx-auto space-y-4">
@@ -1105,6 +1118,9 @@
           <span id="fcCounter">Card 1 / 36</span>
           <div class="flex items-center gap-3">
             <span id="fcSrsDueTag" class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-400 text-[10px] font-black">New Card</span>
+            <button id="fcReportCloudBtn" onclick="openReportFromFlashcard()" class="hidden text-rose-500 dark:text-rose-400 hover:underline text-[11px] font-extrabold">
+              <i class="fa-solid fa-flag mr-1"></i>Report Q
+            </button>
             <button id="fcDeleteCustomBtn" onclick="deleteCurrentCustomCard()" class="hidden text-rose-400 hover:underline text-[11px] font-extrabold">
               <i class="fa-solid fa-trash mr-1"></i>Delete
             </button>
@@ -1732,6 +1748,100 @@
         <button onclick="closeModal('settingsModal')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Cancel</button>
         <button onclick="savePortalSettings()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 text-xs font-extrabold">Save Settings</button>
       </div>
+
+      <!-- Progress Backup & Telegram Contact -->
+      <div class="pt-3 border-t border-slate-200 dark:border-white/10 space-y-2.5 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="exportProgressBackup()" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:border-emerald-500/40 border border-slate-200 dark:border-white/10 font-bold flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-download text-emerald-500"></i>Backup JSON
+          </button>
+          <button onclick="document.getElementById('importBackupInput').click()" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:border-emerald-500/40 border border-slate-200 dark:border-white/10 font-bold flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-upload text-sky-500"></i>Restore JSON
+          </button>
+          <input id="importBackupInput" type="file" accept="application/json" onchange="importProgressBackup(event)" class="hidden" />
+        </div>
+        <a href="https://t.me/neetaspirants126" target="_blank" rel="noopener noreferrer"
+          class="w-full py-2.5 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-600 dark:text-sky-400 font-extrabold flex items-center justify-center gap-2 transition">
+          <i class="fa-brands fa-telegram text-base"></i>Join Telegram Channel / Contact Admin
+        </a>
+      </div>
+
+      <!-- Secret Admin Error-Cure Inbox Unlock -->
+      <div class="pt-3 border-t border-slate-200 dark:border-white/10 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved text-rose-500"></i>Admin Error-Cure Inbox
+          </span>
+          <span id="settingsPendingReportsBadge" class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-500 text-[10px] font-extrabold">0 Pending</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="adminInboxPassInput" type="password" placeholder="Enter Admin Password"
+            onkeydown="if(event.key==='Enter') unlockAdminInbox()"
+            class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-xs font-bold outline-none focus:border-rose-500" />
+          <button onclick="unlockAdminInbox()" class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold">Unlock</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. REPORT WRONG QUESTION MODAL (STUDENT SIDE) -->
+  <div id="reportQuestionModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[130] hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-sm flex items-center gap-2"><i class="fa-solid fa-flag text-rose-500"></i> Report Wrong Question / Answer</h3>
+        <button onclick="closeModal('reportQuestionModal')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="reportContextBox" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-white/5 text-[11px] space-y-1"></div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Problem Type</label>
+          <select id="reportIssueType" class="mt-1 w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 font-bold outline-none">
+            <option value="Wrong Answer Key">Wrong Answer Key</option>
+            <option value="Question / Option Typo">Question / Option Typo</option>
+            <option value="Missing Diagram / Image">Missing Diagram / Image</option>
+            <option value="Wrong Subject Tag">Wrong Subject Tag</option>
+            <option value="Other">Other Issue</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Aapke hisaab se sahi Option?</label>
+          <div class="grid grid-cols-5 gap-1.5 mt-1">
+            <button type="button" onclick="selectSuggestedAnswer(0)" data-sugans="0" class="sug-ans-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold text-xs">A</button>
+            <button type="button" onclick="selectSuggestedAnswer(1)" data-sugans="1" class="sug-ans-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold text-xs">B</button>
+            <button type="button" onclick="selectSuggestedAnswer(2)" data-sugans="2" class="sug-ans-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold text-xs">C</button>
+            <button type="button" onclick="selectSuggestedAnswer(3)" data-sugans="3" class="sug-ans-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold text-xs">D</button>
+            <button type="button" onclick="selectSuggestedAnswer(-1)" data-sugans="-1" class="sug-ans-btn py-2 rounded-xl bg-emerald-500 text-navy-950 font-extrabold text-[10px]">Unsure</button>
+          </div>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Short Note / NCERT Reference (Optional)</label>
+          <textarea id="reportNoteInput" rows="2" placeholder="e.g., NCERT Class 12 Page 42 ke hisaab se option B sahi hai..."
+            class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 outline-none focus:border-rose-500"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeModal('reportQuestionModal')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+        <button onclick="submitQuestionReport()" id="btnSubmitReport" class="px-5 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold">Submit Report (+5 XP)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13. ADMIN ERROR-CURE INBOX MODAL (LIVE CLOUD FIX) -->
+  <div id="adminInboxModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[135] hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col p-4 sm:p-5 space-y-3 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-base flex items-center gap-2"><i class="fa-solid fa-screwdriver-wrench text-emerald-500"></i> Admin Question Cure Inbox</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Har report me Test Series, Test Name, Q. No. aur 1-Tap Live Cloud Fix available hai</p>
+        </div>
+        <button onclick="closeModal('adminInboxModal')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="setAdminReportFilter('pending')" data-arfilter="pending" class="ar-filter-btn px-3 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-extrabold">Pending (<span id="arCountPending">0</span>)</button>
+        <button onclick="setAdminReportFilter('resolved')" data-arfilter="resolved" class="ar-filter-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Resolved (<span id="arCountResolved">0</span>)</button>
+        <button onclick="setAdminReportFilter('all')" data-arfilter="all" class="ar-filter-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">All</button>
+      </div>
+      <div id="adminReportsList" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
     </div>
   </div>
 
@@ -1848,6 +1958,9 @@
       lectureFilter: "All",
       srsData: {},
       focusForest: [],
+      reports: [],
+      adminReportFilter: "pending",
+      pendingReportDraft: null,
       settings: { examName: "NEET 2027", examDate: "2027-05-02", defaultFocusMins: 25 },
       heatmapSubject: "All",
       lastResult: null,
@@ -2216,6 +2329,7 @@
         const testsCol = collection(db, "artifacts", CLOUD_APP_ID, "public", "data", "neet_tests");
         const chunksCol = collection(db, "artifacts", CLOUD_APP_ID, "public", "data", "neet_test_chunks");
         const subsCol = collection(db, "artifacts", CLOUD_APP_ID, "public", "data", "neet_submissions");
+        const reportsCol = collection(db, "artifacts", CLOUD_APP_ID, "public", "data", "neet_reports");
 
         appState.cloudApi = {
           saveSubmission: async (sub) => {
@@ -2227,6 +2341,48 @@
           },
           saveStudentDoc: async (sKey, payload) => {
             await setDoc(doc(db, "artifacts", CLOUD_APP_ID, "public", "data", "neet_students", sKey), payload, { merge: true });
+          },
+          saveReport: async (rep) => {
+            await setDoc(doc(db, "artifacts", CLOUD_APP_ID, "public", "data", "neet_reports", rep.id), rep);
+          },
+          updateReport: async (repId, patch) => {
+            await setDoc(doc(db, "artifacts", CLOUD_APP_ID, "public", "data", "neet_reports", repId), patch, { merge: true });
+          },
+          applyLiveQuestionFix: async (testId, qIndex, patch) => {
+            const testRef = doc(db, "artifacts", CLOUD_APP_ID, "public", "data", "neet_tests", testId);
+            const tSnap = await getDoc(testRef);
+            if (!tSnap.exists()) throw new Error("Test not found in Cloud");
+            const tData = tSnap.data();
+            if (!tData.isChunked) {
+              const qs = Array.isArray(tData.questions) ? [...tData.questions] : [];
+              if (qIndex < 0 || qIndex >= qs.length) throw new Error("Question index out of range");
+              qs[qIndex] = { ...qs[qIndex], ...patch };
+              await setDoc(testRef, { questions: qs, updatedAt: Date.now() }, { merge: true });
+              return true;
+            }
+            // Handle chunked tests stored in neet_test_chunks
+            const cSnap = await getDocs(chunksCol);
+            const testChunks = [];
+            cSnap.forEach((cd) => {
+              const d = cd.data();
+              if (d.testId === testId) testChunks.push({ docId: cd.id, data: d });
+            });
+            testChunks.sort((a, b) => (a.data.chunkIndex || 0) - (b.data.chunkIndex || 0));
+            let offset = 0;
+            for (const ch of testChunks) {
+              const isJsonStr = typeof ch.data.questionsJson === "string";
+              const arr = isJsonStr ? JSON.parse(ch.data.questionsJson) : (Array.isArray(ch.data.questions) ? [...ch.data.questions] : []);
+              if (qIndex >= offset && qIndex < offset + arr.length) {
+                const localIdx = qIndex - offset;
+                arr[localIdx] = { ...arr[localIdx], ...patch };
+                const chunkRef = doc(db, "artifacts", CLOUD_APP_ID, "public", "data", "neet_test_chunks", ch.docId);
+                await setDoc(chunkRef, isJsonStr ? { questionsJson: JSON.stringify(arr) } : { questions: arr }, { merge: true });
+                await setDoc(testRef, { updatedAt: Date.now() }, { merge: true });
+                return true;
+              }
+              offset += arr.length;
+            }
+            throw new Error("Question chunk not found");
           }
         };
 
@@ -2270,6 +2426,17 @@
           updateHomeDashboard();
           renderTestsList();
           renderRanksView();
+        }, () => {});
+
+        onSnapshot(reportsCol, (snap) => {
+          const reps = [];
+          snap.forEach((d) => reps.push({ id: d.id, ...d.data() }));
+          reps.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          appState.reports = reps;
+          updatePendingReportsBadge();
+          if (!document.getElementById("adminInboxModal").classList.contains("hidden")) {
+            renderAdminInbox();
+          }
         }, () => {});
       } catch (_) {
         document.getElementById("cloudLabel").textContent = "Offline";
@@ -3509,6 +3676,20 @@
       }
     }
 
+    function attachOriginToQuestion(t, q, idx, totalQs) {
+      return {
+        ...q,
+        _origin: {
+          testId: t.id,
+          testTitle: t.title || "Cloud Test",
+          institute: normalizeTestInstitute(t),
+          series: normalizeTestSeries(t),
+          qIndex: idx,
+          totalQs: totalQs || (t.questions || []).length
+        }
+      };
+    }
+
     window.startDailyRevisionCapsule = () => {
       const picked = [];
       const seen = new Set();
@@ -3516,7 +3697,10 @@
         if (!seen.has(q.question)) { seen.add(q.question); picked.push(q); }
       });
       const pool = [];
-      appState.tests.forEach((t) => (t.questions || []).forEach((q) => pool.push(q)));
+      appState.tests.forEach((t) => {
+        const qs = t.questions || [];
+        qs.forEach((q, idx) => pool.push(attachOriginToQuestion(t, q, idx, qs.length)));
+      });
       const shuffled = [...pool].sort(() => Math.random() - 0.5);
       for (const q of shuffled) {
         if (picked.length >= 10) break;
@@ -3548,10 +3732,11 @@
       const pool = [];
       appState.tests.forEach((t) => {
         if (inst !== "All" && normalizeTestInstitute(t) !== inst) return;
-        (t.questions || []).forEach((q) => {
-          const qSub = guessSubjectFromText(t.subject, q.question);
+        const qs = t.questions || [];
+        qs.forEach((q, idx) => {
+          const qSub = guessSubjectFromText(t.subject, q.question, q, idx, qs.length);
           if (sub !== "All" && qSub !== sub) return;
-          pool.push(q);
+          pool.push(attachOriginToQuestion(t, q, idx, qs.length));
         });
       });
 
@@ -3569,7 +3754,10 @@
 
     window.startQuickSprint = () => {
       const pool = [];
-      appState.tests.forEach((t) => (t.questions || []).forEach((q) => pool.push(q)));
+      appState.tests.forEach((t) => {
+        const qs = t.questions || [];
+        qs.forEach((q, idx) => pool.push(attachOriginToQuestion(t, q, idx, qs.length)));
+      });
       if (!pool.length) { showToast("Wait for Cloud tests to load!", "warn"); return; }
       const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(15, pool.length));
       launchRunnerWithTest({
@@ -4157,7 +4345,12 @@
           <div class="p-4 rounded-2xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-white/10 space-y-2 text-xs">
             <div class="flex items-center justify-between gap-2">
               <span class="font-black text-slate-400">Q${d.index + 1} • ${escapeHtml(d.qSub)} • ${d.timeSec}s</span>
-              ${badge}
+              <div class="flex items-center gap-1.5">
+                <button onclick="openReportFromResult(${d.index})" class="px-2 py-0.5 rounded-md bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 dark:text-rose-400 text-[10px] font-extrabold transition">
+                  <i class="fa-solid fa-flag mr-1"></i>Report
+                </button>
+                ${badge}
+              </div>
             </div>
             <p class="font-bold leading-relaxed whitespace-pre-line">${escapeHtml(qText)}</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
@@ -4654,6 +4847,7 @@
       source: "ncert",
       subject: "All",
       lang: safeStorageGet("neet_fc_lang_v1", "en"),
+      searchQuery: "",
       index: 0,
       flipped: false,
       cloudPool: []
@@ -4751,6 +4945,15 @@
           const backHi = (q.options_hi && q.options_hi[ansIdx]) ? `${letters[ansIdx]}. ${q.options_hi[ansIdx]}` : "";
           pool.push({
             id: `cloud_${t.id}_${i}`,
+            isCloudQ: true,
+            testId: t.id,
+            testTitle: t.title || "Cloud Test",
+            institute: normalizeTestInstitute(t),
+            series: normalizeTestSeries(t),
+            qIndex: i,
+            totalQs: qs.length,
+            rawOptions: q.options || [],
+            rawAnswer: ansIdx,
             sub: guessSubjectFromText(t.subject, q.question, q, i, qs.length),
             front: q.question || "",
             front_hi: q.question_hi || "",
@@ -4794,8 +4997,24 @@
         base = appState.customCards.map((c) => ({ ...c, isCustom: true }));
       }
       if (fcState.subject !== "All") base = base.filter((c) => c.sub === fcState.subject);
+      if (fcState.searchQuery) {
+        const q = fcState.searchQuery.toLowerCase();
+        base = base.filter((c) =>
+          String(c.front || "").toLowerCase().includes(q) ||
+          String(c.front_hi || "").toLowerCase().includes(q) ||
+          String(c.back || "").toLowerCase().includes(q) ||
+          String(c.tip || "").toLowerCase().includes(q)
+        );
+      }
       return base;
     }
+
+    window.setFlashcardSearch = (val) => {
+      fcState.searchQuery = String(val || "").trim();
+      fcState.index = 0;
+      fcState.flipped = false;
+      renderFlashcard();
+    };
 
     window.setFlashcardSource = (src) => {
       fcState.source = src;
@@ -4996,6 +5215,8 @@
       document.getElementById("fcBackText").textContent = disp.back;
       document.getElementById("fcTipText").textContent = disp.tip;
       document.getElementById("fcDeleteCustomBtn").classList.toggle("hidden", !card.isCustom);
+      const repBtn = document.getElementById("fcReportCloudBtn");
+      if (repBtn) repBtn.classList.toggle("hidden", !card.isCloudQ);
 
       if (isHi && disp.needsAsyncHi) {
         const snapKey = key;
@@ -5797,6 +6018,458 @@
       }
       appState.xp = parseInt(safeStorageGet("neet_xp_v1", "0"), 10) || 0;
     }
+
+    // =========================================================================
+    // 12B. QUESTION REPORT SYSTEM + SECRET ADMIN ERROR-CURE INBOX + BACKUP JSON
+    // =========================================================================
+    const ADMIN_INBOX_SECRET = "@ravigoswami181229";
+
+    function updatePendingReportsBadge() {
+      const pending = (appState.reports || []).filter((r) => (r.status || "pending") === "pending").length;
+      const b = document.getElementById("settingsPendingReportsBadge");
+      if (b) b.textContent = `${pending} Pending`;
+    }
+
+    function openReportModalWithPayload(payload) {
+      appState.pendingReportDraft = { ...payload, suggestedAnswer: -1 };
+      const letters = ["A", "B", "C", "D"];
+      const curAnsLetter = (typeof payload.currentAnswer === "number" && payload.currentAnswer >= 0 && payload.currentAnswer < 4)
+        ? letters[payload.currentAnswer] : "?";
+      const box = document.getElementById("reportContextBox");
+      if (box) {
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-1 font-extrabold text-slate-700 dark:text-slate-200">
+            <span>${escapeHtml(payload.institute || "Test Series")} • ${escapeHtml(payload.series || "Mock")}</span>
+            <span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-500">Q #${payload.questionNumber} / ${payload.totalQuestions || "?"}</span>
+          </div>
+          <p class="font-bold text-emerald-600 dark:text-emerald-400 truncate">${escapeHtml(payload.testTitle || "Mock Test")} (${escapeHtml(payload.subject || "NEET")})</p>
+          <p class="text-slate-500 dark:text-slate-400 line-clamp-2">${escapeHtml(payload.questionText || "")}</p>
+          <p class="text-[10px] font-bold text-slate-500">Current Stored Answer: <strong>Option ${curAnsLetter}</strong></p>
+        `;
+      }
+      const noteEl = document.getElementById("reportNoteInput");
+      if (noteEl) noteEl.value = "";
+      window.selectSuggestedAnswer(-1);
+      openModal("reportQuestionModal");
+    }
+
+    window.selectSuggestedAnswer = (idx) => {
+      if (appState.pendingReportDraft) appState.pendingReportDraft.suggestedAnswer = idx;
+      document.querySelectorAll(".sug-ans-btn").forEach((b) => {
+        const active = Number(b.dataset.sugans) === idx;
+        b.className = active
+          ? "sug-ans-btn py-2 rounded-xl bg-emerald-500 text-navy-950 font-extrabold text-xs transition"
+          : "sug-ans-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-xs transition";
+      });
+    };
+
+    function normalizeQMatchText(str) {
+      return String(str || "").toLowerCase().replace(/\s+/g, " ").trim();
+    }
+
+    function resolveCloudQuestionOrigin(qObj, fallbackTest, fallbackIdx) {
+      // 1. Check explicit _origin tagged when building Custom / Sprint / Capsule tests
+      if (qObj && qObj._origin && qObj._origin.testId) {
+        const rootT = appState.tests.find((t) => t.id === qObj._origin.testId);
+        if (rootT) {
+          return {
+            testId: rootT.id,
+            testTitle: rootT.title || qObj._origin.testTitle,
+            institute: normalizeTestInstitute(rootT),
+            series: normalizeTestSeries(rootT),
+            questionIndex: qObj._origin.qIndex,
+            questionNumber: (qObj._origin.qIndex ?? 0) + 1,
+            totalQuestions: (rootT.questions || []).length || qObj._origin.totalQs || 0,
+            rootResolved: true
+          };
+        }
+      }
+      // 2. Check if fallbackTest itself is a real Cloud test
+      if (fallbackTest && fallbackTest.id) {
+        const directT = appState.tests.find((t) => t.id === fallbackTest.id);
+        if (directT) {
+          return {
+            testId: directT.id,
+            testTitle: directT.title || fallbackTest.title || "Cloud Test",
+            institute: normalizeTestInstitute(directT),
+            series: normalizeTestSeries(directT),
+            questionIndex: fallbackIdx,
+            questionNumber: fallbackIdx + 1,
+            totalQuestions: (directT.questions || []).length,
+            rootResolved: true
+          };
+        }
+      }
+      // 3. Deep scan all Cloud tests by question text (catches old bookmarks, Mistake Vault, Re-Attempt Wrong, Custom tests)
+      const targetTxt = normalizeQMatchText(qObj?.question || qObj?.front || "");
+      if (targetTxt.length >= 12) {
+        for (const t of appState.tests) {
+          const qs = t.questions || [];
+          const foundIdx = qs.findIndex((cand) => normalizeQMatchText(cand.question) === targetTxt);
+          if (foundIdx >= 0) {
+            return {
+              testId: t.id,
+              testTitle: t.title || "Cloud Test",
+              institute: normalizeTestInstitute(t),
+              series: normalizeTestSeries(t),
+              questionIndex: foundIdx,
+              questionNumber: foundIdx + 1,
+              totalQuestions: qs.length,
+              rootResolved: true
+            };
+          }
+        }
+      }
+      // Fallback (unmatched local/custom item)
+      return {
+        testId: fallbackTest?.id || "",
+        testTitle: fallbackTest?.title || "Mock Test",
+        institute: normalizeTestInstitute(fallbackTest || {}),
+        series: normalizeTestSeries(fallbackTest || {}),
+        questionIndex: fallbackIdx,
+        questionNumber: fallbackIdx + 1,
+        totalQuestions: (fallbackTest?.questions || []).length || 0,
+        rootResolved: false
+      };
+    }
+
+    window.handleTelegramClick = (ev) => {
+      const url = "https://t.me/neetaspirants126";
+      try {
+        const win = window.open(url, "_blank", "noopener,noreferrer");
+        if (win) {
+          if (ev) ev.preventDefault();
+          return;
+        }
+      } catch (_) {}
+      // If inside isolated preview where external links are blocked, copy link cleanly
+      if (ev) ev.preventDefault();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast("Telegram link copied! Live site par direct open hoga: t.me/neetaspirants126", "info");
+        }).catch(() => {
+          fallbackCopyText(url);
+          showToast("Telegram link copied: t.me/neetaspirants126", "info");
+        });
+      } else {
+        fallbackCopyText(url);
+        showToast("Telegram link copied: t.me/neetaspirants126", "info");
+      }
+    };
+
+    window.openReportFromRunner = () => {
+      if (!runner.test) return;
+      const qs = runner.test.questions || [];
+      const q = qs[runner.currentIndex];
+      if (!q) return;
+      const origin = resolveCloudQuestionOrigin(q, runner.test, runner.currentIndex);
+      const rootT = appState.tests.find((t) => t.id === origin.testId) || runner.test;
+      openReportModalWithPayload({
+        source: runner.test.isPracticeVault ? "custom_mixed_runner" : "runner",
+        testId: origin.testId,
+        testTitle: origin.testTitle,
+        institute: origin.institute,
+        series: origin.series,
+        questionIndex: origin.questionIndex,
+        questionNumber: origin.questionNumber,
+        totalQuestions: origin.totalQuestions || qs.length,
+        subject: guessSubjectFromText(rootT.subject, q.question, q, origin.questionIndex, origin.totalQuestions || qs.length),
+        questionText: q.question || "",
+        options: q.options || [],
+        currentAnswer: typeof q.answer === "number" ? q.answer : -1
+      });
+    };
+
+    window.openReportFromResult = (qIndex) => {
+      const r = appState.lastResult;
+      if (!r) return;
+      const d = (r.details || []).find((x) => x.index === qIndex);
+      if (!d || !d.q) return;
+      const origin = resolveCloudQuestionOrigin(d.q, { id: r.testId, title: r.testTitle, subject: r.testSubject }, d.index);
+      openReportModalWithPayload({
+        source: r.isPracticeVault ? "custom_mixed_result" : "result",
+        testId: origin.testId,
+        testTitle: origin.testTitle,
+        institute: origin.institute,
+        series: origin.series,
+        questionIndex: origin.questionIndex,
+        questionNumber: origin.questionNumber,
+        totalQuestions: origin.totalQuestions || (r.details || []).length,
+        subject: d.qSub || "NEET",
+        questionText: d.q.question || "",
+        options: d.q.options || [],
+        currentAnswer: typeof d.correctIdx === "number" ? d.correctIdx : -1
+      });
+    };
+
+    window.openReportFromFlashcard = () => {
+      const deck = getActiveFlashcardDeck();
+      const card = deck[fcState.index % Math.max(1, deck.length)];
+      if (!card || !card.isCloudQ) {
+        showToast("Only Cloud Test questions can be reported for live fix.", "info");
+        return;
+      }
+      openReportModalWithPayload({
+        source: "flashcard",
+        testId: card.testId || "",
+        testTitle: card.testTitle || "Cloud Test",
+        institute: card.institute || "Test Series",
+        series: card.series || "Mock",
+        questionIndex: card.qIndex ?? 0,
+        questionNumber: (card.qIndex ?? 0) + 1,
+        totalQuestions: card.totalQs || 0,
+        subject: card.sub || "NEET",
+        questionText: card.front || "",
+        options: card.rawOptions || [],
+        currentAnswer: typeof card.rawAnswer === "number" ? card.rawAnswer : -1
+      });
+    };
+
+    window.submitQuestionReport = async () => {
+      const draft = appState.pendingReportDraft;
+      if (!draft) return;
+      const issueType = document.getElementById("reportIssueType")?.value || "Wrong Answer Key";
+      const note = (document.getElementById("reportNoteInput")?.value || "").trim();
+      const btn = document.getElementById("btnSubmitReport");
+      if (btn) { btn.disabled = true; btn.textContent = "Submitting..."; }
+
+      const reportObj = {
+        id: "rep_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        ...draft,
+        issueType,
+        note,
+        reportedBy: appState.student?.name || "Anonymous Student",
+        status: "pending",
+        createdAt: Date.now()
+      };
+
+      try {
+        if (appState.cloudApi && appState.cloudApi.saveReport) {
+          await appState.cloudApi.saveReport(reportObj);
+        } else {
+          appState.reports = [reportObj, ...(appState.reports || [])];
+        }
+        closeModal("reportQuestionModal");
+        awardXp(5, "🚩 Question Report Submitted!");
+        showToast("Report Admin ko bhej diya gaya hai! Dhanyavaad.", "success");
+      } catch (_) {
+        showToast("Cloud sync error — please check internet and retry.", "error");
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "Submit Report (+5 XP)"; }
+      }
+    };
+
+    window.unlockAdminInbox = () => {
+      const inp = document.getElementById("adminInboxPassInput");
+      const val = (inp?.value || "").trim();
+      if (val !== ADMIN_INBOX_SECRET) {
+        showToast("Incorrect Admin Password!", "error");
+        return;
+      }
+      if (inp) inp.value = "";
+      closeModal("settingsModal");
+      renderAdminInbox();
+      openModal("adminInboxModal");
+      showToast("Admin Error-Cure Inbox Unlocked!", "success");
+    };
+
+    window.setAdminReportFilter = (f) => {
+      appState.adminReportFilter = f;
+      renderAdminInbox();
+    };
+
+    function renderAdminInbox() {
+      const listEl = document.getElementById("adminReportsList");
+      if (!listEl) return;
+      const all = appState.reports || [];
+      const pendingList = all.filter((r) => (r.status || "pending") === "pending");
+      const resolvedList = all.filter((r) => r.status === "resolved");
+      const cp = document.getElementById("arCountPending");
+      const cr = document.getElementById("arCountResolved");
+      if (cp) cp.textContent = String(pendingList.length);
+      if (cr) cr.textContent = String(resolvedList.length);
+
+      document.querySelectorAll(".ar-filter-btn").forEach((b) => {
+        const active = b.dataset.arfilter === appState.adminReportFilter;
+        b.className = active
+          ? "ar-filter-btn px-3 py-1.5 rounded-xl bg-emerald-500 text-navy-950 text-xs font-extrabold"
+          : "ar-filter-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold";
+      });
+
+      const shown = appState.adminReportFilter === "pending"
+        ? pendingList
+        : appState.adminReportFilter === "resolved"
+        ? resolvedList
+        : all;
+
+      if (!shown.length) {
+        listEl.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">No ${appState.adminReportFilter} question reports right now 🎉</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      listEl.innerHTML = shown.map((r) => {
+        const curL = (typeof r.currentAnswer === "number" && r.currentAnswer >= 0) ? letters[r.currentAnswer] : "?";
+        const sugL = (typeof r.suggestedAnswer === "number" && r.suggestedAnswer >= 0) ? letters[r.suggestedAnswer] : "Unsure";
+        const isRes = r.status === "resolved";
+        const dt = r.createdAt ? new Date(r.createdAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+        const opts = Array.isArray(r.options) ? r.options : [];
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border ${isRes ? "border-emerald-500/25" : "border-rose-500/30"} space-y-2.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold text-[10px]">${escapeHtml(r.institute || "Series")} • ${escapeHtml(r.series || "Mock")}</span>
+                <span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-500 font-black text-[10px]">Q #${r.questionNumber || ((r.questionIndex || 0) + 1)} / ${r.totalQuestions || "?"}</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 font-bold text-[10px]">${escapeHtml(r.subject || "NEET")}</span>
+              </div>
+              <span class="text-[10px] font-bold text-slate-400">${escapeHtml(r.reportedBy || "Student")} • ${dt}</span>
+            </div>
+
+            <div>
+              <p class="font-extrabold text-slate-900 dark:text-white">${escapeHtml(r.testTitle || "Mock Test")}</p>
+              <p class="text-[10px] text-slate-400">Issue: <strong class="text-rose-500">${escapeHtml(r.issueType || "Wrong Answer")}</strong> • Stored: <strong>${curL}</strong> → Suggested: <strong class="text-emerald-500">${sugL}</strong></p>
+            </div>
+
+            <p class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/5 font-semibold leading-relaxed whitespace-pre-line">${escapeHtml(r.questionText || "")}</p>
+
+            ${opts.length ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                ${opts.map((o, oi) => `
+                  <div class="px-2.5 py-1.5 rounded-lg border ${oi === r.currentAnswer ? "border-rose-500/40 bg-rose-500/10" : oi === r.suggestedAnswer ? "border-emerald-500/40 bg-emerald-500/10" : "border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900"} text-[11px]">
+                    <strong>${letters[oi]}.</strong> ${escapeHtml(o)}
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            ${r.note ? `<p class="text-[11px] italic text-amber-600 dark:text-amber-300">Note: "${escapeHtml(r.note)}"</p>` : ""}
+
+            ${isRes ? `
+              <div class="flex items-center justify-between pt-1 text-[11px] font-bold text-emerald-500">
+                <span>✅ Resolved ${typeof r.fixedAnswer === "number" ? `(Live Answer set to Option ${letters[r.fixedAnswer]})` : "(Dismissed)"}</span>
+              </div>
+            ` : `
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-white/10">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold text-slate-400">1-Tap Live Fix:</span>
+                  ${[0, 1, 2, 3].map((ai) => `
+                    <button onclick="adminApplyAnswerFix('${r.id}', ${ai})" class="px-2.5 py-1.5 rounded-lg ${ai === r.suggestedAnswer ? "bg-emerald-500 text-navy-950 font-black" : "bg-slate-200 dark:bg-slate-700 hover:bg-emerald-500 hover:text-navy-950 font-extrabold"} text-[11px] transition">
+                      Set ${letters[ai]}
+                    </button>
+                  `).join("")}
+                </div>
+                <button onclick="adminDismissReport('${r.id}')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[11px] font-bold hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+                  Dismiss
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.adminApplyAnswerFix = async (reportId, newAnswerIdx) => {
+      const rep = (appState.reports || []).find((r) => r.id === reportId);
+      if (!rep) { showToast("Report not found.", "error"); return; }
+      const letters = ["A", "B", "C", "D"];
+      try {
+        if (!appState.cloudApi || !appState.cloudApi.applyLiveQuestionFix) {
+          showToast("Cloud API offline — cannot apply live fix.", "error");
+          return;
+        }
+        // Always verify root Cloud testId & questionIndex (auto-recovers even if report came from a Custom/Mixed test!)
+        let targetTestId = rep.testId;
+        let targetQIdx = rep.questionIndex;
+        let targetQNum = rep.questionNumber || ((targetQIdx || 0) + 1);
+        if (!appState.tests.some((t) => t.id === targetTestId)) {
+          const resolved = resolveCloudQuestionOrigin({ question: rep.questionText }, null, targetQIdx);
+          if (resolved.rootResolved) {
+            targetTestId = resolved.testId;
+            targetQIdx = resolved.questionIndex;
+            targetQNum = resolved.questionNumber;
+          }
+        }
+        if (!targetTestId || !appState.tests.some((t) => t.id === targetTestId)) {
+          showToast("Root Cloud Test not found for this question.", "error");
+          return;
+        }
+        await appState.cloudApi.applyLiveQuestionFix(targetTestId, targetQIdx, { answer: newAnswerIdx });
+        await appState.cloudApi.updateReport(rep.id, {
+          status: "resolved",
+          fixedAnswer: newAnswerIdx,
+          resolvedTestId: targetTestId,
+          resolvedQuestionNumber: targetQNum,
+          resolvedAt: Date.now()
+        });
+        showToast(`✅ Live Cloud Updated! Q #${targetQNum} Answer → Option ${letters[newAnswerIdx]}`, "success");
+      } catch (err) {
+        showToast(`Fix failed: ${err?.message || "Could not update test in Cloud"}`, "error");
+      }
+    };
+
+    window.adminDismissReport = async (reportId) => {
+      try {
+        if (appState.cloudApi && appState.cloudApi.updateReport) {
+          await appState.cloudApi.updateReport(reportId, { status: "resolved", resolvedAt: Date.now() });
+        }
+        showToast("Report marked as resolved.", "info");
+      } catch (_) {
+        showToast("Failed to update report.", "error");
+      }
+    };
+
+    window.exportProgressBackup = () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        student: appState.student,
+        settings: appState.settings,
+        xp: appState.xp,
+        streak: appState.streak,
+        bookmarks: appState.bookmarks,
+        goals: appState.goals,
+        masteredCards: appState.masteredCards,
+        customCards: appState.customCards,
+        customFormulas: appState.customFormulas,
+        syllabusProgress: appState.syllabusProgress,
+        lectures: appState.lectures,
+        srsData: appState.srsData,
+        focusForest: appState.focusForest
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `NEET_Ace_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Progress Backup JSON downloaded!", "success");
+    };
+
+    window.importProgressBackup = (ev) => {
+      const file = ev?.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || "{}"));
+          hydrateFromCloudDoc(data);
+          persistLocalData();
+          syncStudentProfileToCloud();
+          updateCountdown();
+          updateHomeDashboard();
+          renderFlashcard();
+          renderSyllabusView();
+          renderLectureLibrary();
+          renderFocusClocks();
+          showToast("Backup restored & synced to Cloud!", "success");
+        } catch (_) {
+          showToast("Invalid backup JSON file.", "error");
+        }
+      };
+      reader.readAsText(file);
+    };
 
     function bootApp() {
       hydrateLocalState();
