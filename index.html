@@ -56,75 +56,67 @@
       overflow-x: hidden;
     }
 
-    /* AMOLED Cyber Dark Mode (Default) */
+    /* Clean Calm Dark Mode (Default) */
     html.dark body {
-      background-color: #030712;
-      background-image:
-        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.11), transparent 36%),
-        radial-gradient(circle at 88% 8%, rgba(6, 182, 212, 0.10), transparent 34%),
-        radial-gradient(circle at 50% 100%, rgba(99, 102, 241, 0.08), transparent 42%),
-        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-color: #0b0f19;
       color: #f1f5f9;
     }
 
-    /* Zen Light Mode */
+    /* Clean Zen Light Mode */
     html:not(.dark) body {
-      background-color: #f4f7fb;
-      background-image:
-        radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.07), transparent 40%),
-        radial-gradient(circle at 90% 10%, rgba(6, 182, 212, 0.07), transparent 40%);
+      background-color: #f8fafc;
       color: #0f172a;
     }
 
     html.dark .app-header {
-      background-color: rgba(3, 7, 18, 0.88) !important;
-      border-bottom: 1px solid rgba(52, 211, 153, 0.16) !important;
-      box-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
+      background-color: rgba(11, 15, 25, 0.92) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
       color: #f1f5f9 !important;
     }
     html:not(.dark) .app-header {
-      background-color: rgba(255, 255, 255, 0.92) !important;
+      background-color: rgba(255, 255, 255, 0.95) !important;
       border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
       color: #0f172a !important;
     }
 
-    /* Cyber-Glass Bento Cards */
+    /* Clean Minimal Surface Cards */
     .glass-card {
-      background: rgba(255, 255, 255, 0.92);
+      background: #ffffff;
       border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
-      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
     }
     html.dark .glass-card {
-      background: linear-gradient(155deg, rgba(12, 23, 44, 0.86), rgba(7, 15, 30, 0.92));
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
     }
     html.dark .cyber-hover:hover {
-      border-color: rgba(52, 211, 153, 0.45);
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.14), 0 12px 36px rgba(0, 0, 0, 0.6);
-      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.35);
+      transform: translateY(-1px);
     }
     html:not(.dark) .cyber-hover:hover {
-      border-color: rgba(16, 185, 129, 0.45);
-      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.12);
-      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      transform: translateY(-1px);
     }
 
-    /* Glowing SVG Rings */
+    /* Clean SVG Progress Rings */
     .svg-ring-progress {
-      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       transform: rotate(-90deg);
       transform-origin: 50% 50%;
     }
-    html.dark .ring-glow-emerald { filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.65)); }
-    html.dark .ring-glow-cyan { filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.65)); }
-    html.dark .ring-glow-violet { filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.65)); }
+    html.dark .ring-glow-emerald { filter: none; }
+    html.dark .ring-glow-cyan { filter: none; }
+    html.dark .ring-glow-violet { filter: none; }
+
+    /* Focus Tree Gentle Sway Animation */
+    @keyframes treeSway {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.2deg); }
+    }
+    .tree-sway { transform-origin: 50% 92%; animation: treeSway 4.2s ease-in-out infinite; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -200,16 +192,13 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
       <!-- Brand -->
       <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="navigateTo('home')">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-indigo-500 text-navy-950 flex items-center justify-center text-base font-black shadow-lg shadow-cyan-500/25 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500 text-navy-950 flex items-center justify-center text-base font-black shrink-0">
           <i class="fa-solid fa-stethoscope"></i>
         </div>
         <div class="leading-tight min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 class="text-sm sm:text-base font-black tracking-tight text-slate-900 dark:text-white truncate">NEET Ace</h1>
-            <span class="px-1.5 py-0.5 rounded-md bg-gradient-to-r from-emerald-500/25 to-cyan-500/25 border border-emerald-400/30 text-emerald-600 dark:text-cyan-300 text-[9px] font-black uppercase shrink-0">OS v2</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
-            <span id="cloudDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate">NEET Ace</h1>
+          <div class="flex items-center gap-1.5 text-[10px] font-medium text-slate-500 dark:text-slate-400">
+            <span id="cloudDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
             <span id="cloudLabel" class="truncate">Connecting...</span>
           </div>
         </div>
@@ -239,10 +228,14 @@
           <i class="fa-solid fa-download"></i>
           <span class="hidden md:inline text-[11px]">Install</span>
         </button>
-        <button onclick="openFocusModal()" title="Pomodoro Focus & Study Sound" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-rose-400 flex items-center justify-center text-xs hover:scale-105 transition">
-          <i class="fa-solid fa-headphones"></i>
+        <button onclick="openFocusModal()" title="Focus Tree Timer & Study Sound" class="px-2.5 h-8 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center gap-1 text-xs font-bold hover:border-emerald-500/40 transition">
+          <span>🌲</span>
+          <span id="headerForestCount" class="text-[11px] font-extrabold">0</span>
         </button>
-        <button onclick="toggleTheme()" id="themeBtn" title="Switch AMOLED Dark / Zen Light" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-amber-400 flex items-center justify-center text-xs hover:scale-105 transition">
+        <button onclick="openSettingsModal()" title="Portal Settings & Exam Date" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs hover:border-emerald-500/40 transition">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+        <button onclick="toggleTheme()" id="themeBtn" title="Switch Dark / Light" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-amber-400 flex items-center justify-center text-xs hover:border-emerald-500/40 transition">
           <i class="fa-solid fa-sun"></i>
         </button>
         <button onclick="openStudentProfileModal()" class="flex items-center gap-1.5 pl-2.5 pr-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border border-emerald-500/40 text-emerald-600 dark:text-emerald-300 text-xs font-extrabold hover:brightness-110 transition">
@@ -274,61 +267,62 @@
         </div>
       </div>
 
-      <!-- BENTO ROW 1: COMMANDER HERO HUD + 3 ANIMATED SVG PROGRESS RINGS -->
+      <!-- ROW 1: CLEAN OVERVIEW HERO + PROGRESS SUMMARY -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- Commander Hero Card (7 cols) -->
-        <div class="lg:col-span-7 relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-850 to-emerald-950 border border-cyan-400/30 p-5 sm:p-6 text-white shadow-2xl flex flex-col justify-between gap-4">
-          <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none"></div>
-          <div class="space-y-3 relative z-10">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-extrabold">
-                <i class="fa-solid fa-fire text-amber-400"></i>
+        <!-- Clean Welcome & XP Card (7 cols) -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                <i class="fa-solid fa-fire text-amber-500"></i>
                 <span id="streakBadge">1 Day Streak</span> • <span id="homeBatchTag">NEET 2027</span>
-              </div>
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 text-[11px] font-black">
-                <i class="fa-solid fa-hourglass-half"></i>
-                <span id="countdownText">-- Days</span> to NEET
-              </div>
+              </span>
+              <button onclick="openSettingsModal()" title="Tap to edit Target Exam Date" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold transition">
+                <i class="fa-regular fa-clock"></i>
+                <span id="countdownText">-- Days</span> to <span id="countdownExamLabel">NEET</span>
+              </button>
             </div>
 
             <div>
-              <h2 class="text-2xl sm:text-3xl font-black tracking-tight">
-                Welcome, <span id="homeStudentName" class="bg-gradient-to-r from-emerald-300 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">Future Doctor</span> 🩺
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Hi, <span id="homeStudentName" class="text-emerald-600 dark:text-emerald-400">Future Doctor</span>
               </h2>
-              <p id="dailyQuoteText" class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              <p id="dailyQuoteText" class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                 "NCERT ki har line yaad karo aur har mock test ka analysis karo — AIIMS Delhi door nahi!"
               </p>
             </div>
           </div>
 
-          <!-- XP & Level-Up Progress Bar -->
-          <div class="relative z-10 p-3.5 rounded-2xl bg-navy-950/70 border border-indigo-400/30 space-y-2">
+          <!-- Clean XP Progress Strip -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-white/5 space-y-2">
             <div class="flex items-center justify-between gap-2 text-xs">
               <div class="flex items-center gap-2">
-                <span id="xpLevelPill" class="px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-emerald-400 to-cyan-400 text-navy-950 font-black text-[11px]">LVL 1</span>
-                <span id="xpRankTitle" class="font-extrabold text-cyan-200">NCERT Novice</span>
+                <span id="xpLevelPill" class="px-2 py-0.5 rounded-md bg-emerald-500 text-navy-950 font-extrabold text-[11px]">LVL 1</span>
+                <span id="xpRankTitle" class="font-bold text-slate-700 dark:text-slate-200">NCERT Novice</span>
               </div>
-              <span id="xpCounterText" class="text-[11px] font-black text-amber-300">0 / 150 XP</span>
+              <span id="xpCounterText" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">0 / 150 XP</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-              <div id="xpProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 transition-all duration-700" style="width: 0%"></div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+              <div id="xpProgressBar" class="h-full bg-emerald-500 transition-all duration-700" style="width: 0%"></div>
             </div>
-            <div class="flex items-center justify-between text-[10px] text-slate-400 font-semibold">
-              <span>Earn XP via Tests, SRS Cards, Syllabus & Lectures</span>
-              <span id="homeDueSrsBadge" onclick="openDueFlashcards()" class="cursor-pointer px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/40 text-rose-300 font-black hover:bg-rose-500/30 transition">
-                <i class="fa-solid fa-bell mr-1"></i>Due Today: 0
+            <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <button onclick="openFocusModal()" class="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">🌲 Plant a Focus Tree</button>
+              <span id="homeDueSrsBadge" onclick="openDueFlashcards()" class="cursor-pointer px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold hover:bg-rose-500/25 transition">
+                Due Today: 0
               </span>
             </div>
           </div>
         </div>
 
-        <!-- Animated Glowing SVG Progress Rings Bento Card (5 cols) -->
-        <div class="lg:col-span-5 glass-card cyber-hover rounded-3xl p-5 flex flex-col justify-between gap-4">
+        <!-- Clean Progress Rings Card (5 cols) -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-black uppercase tracking-wider text-cyan-500 dark:text-cyan-400 flex items-center gap-1.5">
-              <i class="fa-solid fa-microchip"></i> Study OS Telemetry
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Your Progress
             </h3>
-            <span class="text-[10px] font-bold text-slate-400">Live Sync</span>
+            <button onclick="openForensicsView()" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+              Heatmap &amp; Forensics →
+            </button>
           </div>
 
           <div class="grid grid-cols-3 gap-2 text-center">
@@ -414,28 +408,34 @@
         <div id="smartDailyPlanGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- QUICK LAUNCH BENTO DOCK -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
-        <button onclick="openSeriesDirectory()" class="p-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-navy-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 transition active:scale-95">
+      <!-- CLEAN QUICK ACTIONS -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-9 gap-2">
+        <button onclick="openSeriesDirectory()" class="p-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
           <i class="fa-solid fa-folder-open"></i> Test Series
         </button>
-        <button onclick="navigateTo('lectures')" class="p-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-500 dark:text-rose-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
-          <i class="fa-solid fa-tv"></i> Lecture Hub
+        <button onclick="openFocusModal()" class="glass-card cyber-hover p-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95">
+          <span>🌲</span> Focus Tree
         </button>
-        <button onclick="startDailyRevisionCapsule()" class="p-3 rounded-2xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/35 text-purple-500 dark:text-purple-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
-          <i class="fa-solid fa-capsules"></i> Daily Capsule
+        <button onclick="openForensicsView()" class="glass-card cyber-hover p-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-fire-flame-curved text-rose-500"></i> Heatmap
         </button>
-        <button onclick="openCustomBuilderModal()" class="p-3 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-600 dark:text-cyan-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
-          <i class="fa-solid fa-sliders"></i> Custom Test
+        <button onclick="navigateTo('lectures')" class="glass-card cyber-hover p-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-tv text-rose-500"></i> Lecture Hub
         </button>
-        <button onclick="startQuickSprint()" class="p-3 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/35 text-indigo-500 dark:text-indigo-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
-          <i class="fa-solid fa-bolt"></i> 15-Q Sprint
+        <button onclick="startDailyRevisionCapsule()" class="glass-card cyber-hover p-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-capsules text-purple-500"></i> Daily Capsule
         </button>
-        <button onclick="openMistakeVaultModal()" class="p-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-600 dark:text-amber-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
-          <i class="fa-solid fa-bookmark"></i> Mistakes (<span id="homeMistakeCount">0</span>)
+        <button onclick="openCustomBuilderModal()" class="glass-card cyber-hover p-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-sliders text-emerald-500"></i> Custom Test
         </button>
-        <button onclick="openFormulaVaultModal()" class="col-span-2 sm:col-span-1 p-3 rounded-2xl bg-slate-200/80 dark:bg-navy-800/90 hover:border-emerald-400/40 border border-slate-300 dark:border-white/10 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
-          <i class="fa-solid fa-atom text-emerald-400"></i> Formulas
+        <button onclick="startQuickSprint()" class="glass-card cyber-hover p-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-bolt text-amber-500"></i> 15-Q Sprint
+        </button>
+        <button onclick="openMistakeVaultModal()" class="glass-card cyber-hover p-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-bookmark text-amber-500"></i> Mistakes (<span id="homeMistakeCount">0</span>)
+        </button>
+        <button onclick="openFormulaVaultModal()" class="glass-card cyber-hover p-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-atom text-emerald-500"></i> Formulas
         </button>
       </div>
 
@@ -959,10 +959,58 @@
         <div id="scoreTrendChart" class="w-full min-h-[150px] flex items-center justify-center"></div>
       </div>
 
-      <div class="glass-card rounded-3xl p-5 space-y-3">
+      <!-- NEGATIVE MARKING FORENSIC ANALYZER -->
+      <div id="forensicsSection" class="glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold flex items-center gap-2">
+              <i class="fa-solid fa-magnifying-glass-chart text-rose-500"></i> Negative Marking Forensic Analyzer
+            </h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Dekhein galat guesses (-1) ne aapke kitne marks aur AIR rank kharab kiye</p>
+          </div>
+          <span id="forensicVerdictBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-300">Auto-Analyzed</span>
+        </div>
+
+        <div id="forensicStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+        <div id="forensicRankCompare" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-white/5 text-xs space-y-1.5"></div>
+
+        <div class="space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Subject-Wise Mistake &amp; Negative Load</p>
+          <div id="forensicSubjectBars" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- WEAK-CHAPTER HEATMAP -->
+      <div id="weakHeatmapSection" class="glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold flex items-center gap-2">
+              <i class="fa-solid fa-table-cells text-amber-500"></i> Weak-Chapter Heatmap (NCERT)
+            </h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Syllabus progress + Mistake Vault se auto-colored — kisi bhi chapter par tap karke revise karein</p>
+          </div>
+          <div class="flex items-center gap-2 text-[10px] font-bold">
+            <span class="inline-flex items-center gap-1 text-rose-500"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/80"></span>Weak</span>
+            <span class="inline-flex items-center gap-1 text-amber-500"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400/80"></span>Mid</span>
+            <span class="inline-flex items-center gap-1 text-emerald-500"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/80"></span>Strong</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="setHeatmapSubject('All')" data-hmsub="All" class="hm-sub-btn px-3 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-navy-950">All (38)</button>
+          <button onclick="setHeatmapSubject('Biology')" data-hmsub="Biology" class="hm-sub-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-slate-800">Biology</button>
+          <button onclick="setHeatmapSubject('Chemistry')" data-hmsub="Chemistry" class="hm-sub-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-slate-800">Chemistry</button>
+          <button onclick="setHeatmapSubject('Physics')" data-hmsub="Physics" class="hm-sub-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-slate-800">Physics</button>
+        </div>
+
+        <div id="weakChapterHeatmapGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-extrabold flex items-center gap-2">
-            <i class="fa-solid fa-hospital text-cyan-400"></i> Interactive NEET AIR &amp; Medical College Predictor
+            <i class="fa-solid fa-hospital text-emerald-500"></i> Interactive NEET AIR &amp; Medical College Predictor
           </h3>
           <span id="predScoreBadge" class="px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-400 text-xs font-black">650 / 720</span>
         </div>
@@ -987,6 +1035,11 @@
           <p class="text-xs text-slate-400">Spaced Repetition (Again / Hard / Good / Easy) + Hands-Free Web Speech Viva</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <!-- Flashcard EN / Hindi Toggle -->
+          <div class="inline-flex items-center p-0.5 rounded-xl bg-slate-200 dark:bg-slate-800 border border-slate-300/70 dark:border-white/10">
+            <button onclick="setFlashcardLang('en')" id="fcLangEnBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-navy-950 transition">EN</button>
+            <button onclick="setFlashcardLang('hi')" id="fcLangHiBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300 transition">हिं</button>
+          </div>
           <button onclick="toggleVoiceVivaMode()" id="btnVoiceVivaToggle" class="px-3.5 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-500 dark:text-indigo-300 text-xs font-extrabold transition flex items-center gap-1.5">
             <i class="fa-solid fa-microphone"></i><span>Voice Viva: OFF</span>
           </button>
@@ -1071,19 +1124,19 @@
               <div class="flashcard-face absolute inset-0 glass-card rounded-3xl p-6 flex flex-col justify-between border-2 border-purple-500/35 overflow-y-auto">
                 <div class="flex items-center justify-between gap-2">
                   <span id="fcSubjectTag" class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-400 text-[11px] font-extrabold">Biology</span>
-                  <span class="text-[11px] text-slate-400 font-bold"><i class="fa-solid fa-rotate mr-1"></i>Tap to reveal</span>
+                  <span id="fcTapRevealLabel" class="text-[11px] text-slate-400 font-bold"><i class="fa-solid fa-rotate mr-1"></i>Tap to reveal</span>
                 </div>
                 <div class="my-auto py-3 space-y-2">
                   <p id="fcFrontText" class="text-sm sm:text-base font-black text-center leading-relaxed whitespace-pre-line"></p>
                   <img id="fcFrontImg" src="" alt="" class="hidden max-h-28 mx-auto rounded-xl bg-white p-1" />
                 </div>
-                <p class="text-[11px] text-center text-slate-400">Recall the exact answer before flipping</p>
+                <p id="fcRecallPrompt" class="text-[11px] text-center text-slate-400">Recall the exact answer before flipping</p>
               </div>
               <!-- Back -->
               <div class="flashcard-face flashcard-back absolute inset-0 glass-card rounded-3xl p-6 flex flex-col justify-between border-2 border-emerald-500/45 bg-emerald-500/5 overflow-y-auto">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-[11px] font-extrabold">Verified Answer</span>
-                  <span class="text-[11px] text-slate-400 font-bold">Rate your recall below</span>
+                  <span id="fcVerifiedLabel" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-500 dark:text-emerald-400 text-[11px] font-extrabold">Verified Answer</span>
+                  <span id="fcRatePrompt" class="text-[11px] text-slate-400 font-bold">Rate your recall below</span>
                 </div>
                 <p id="fcBackText" class="text-sm sm:text-base font-bold text-center text-emerald-600 dark:text-emerald-300 leading-relaxed my-auto py-3 whitespace-pre-line"></p>
                 <p id="fcTipText" class="text-[11px] text-center text-slate-400 leading-snug"></p>
@@ -1444,26 +1497,77 @@
     <img id="zoomedImg" src="" alt="Zoomed Diagram" class="max-w-full max-h-[88vh] rounded-2xl bg-white p-2 shadow-2xl" />
   </div>
 
-  <!-- 7. FOCUS POMODORO + AMBIENT STUDY SOUND MODAL -->
+  <!-- 7. FOCUS TREE TIMER + PERSONAL FOREST + AMBIENT SOUND MODAL -->
   <div id="focusModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[112] hidden items-center justify-center p-4">
-    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 rounded-3xl w-full max-w-sm p-6 text-center space-y-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 text-center space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-sm flex items-center gap-2"><i class="fa-solid fa-headphones text-rose-400"></i> Deep Focus Hub</h3>
-        <button onclick="closeModal('focusModal')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-navy-800"><i class="fa-solid fa-xmark"></i></button>
+        <div class="text-left">
+          <h3 class="font-extrabold text-sm flex items-center gap-1.5">🌲 Focus Tree Timer</h3>
+          <p id="focusStageLabel" class="text-[11px] text-slate-500 dark:text-slate-400">Plant a seed &amp; stay focused to grow your tree</p>
+        </div>
+        <button onclick="closeModal('focusModal')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div id="focusClock" class="text-5xl font-black tracking-tight text-emerald-400 tabular-nums">25:00</div>
-      <div class="flex justify-center gap-2">
-        <button onclick="setFocusMinutes(25)" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-xs font-bold">25m</button>
-        <button onclick="setFocusMinutes(45)" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-xs font-bold">45m</button>
-        <button onclick="setFocusMinutes(60)" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-xs font-bold">60m</button>
+
+      <!-- Animated SVG Focus Tree Stage -->
+      <div class="relative mx-auto w-44 h-44 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center overflow-hidden">
+        <svg id="focusTreeRingSvg" class="absolute inset-0 w-full h-full" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="5"></circle>
+          <circle id="focusTreeProgressRing" cx="60" cy="60" r="54" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"
+            stroke-dasharray="339.3" stroke-dashoffset="339.3" class="svg-ring-progress"></circle>
+        </svg>
+        <div id="focusTreeArt" class="relative z-10 w-28 h-28 flex items-center justify-center"></div>
       </div>
+
+      <div id="focusClock" class="text-4xl font-black tracking-tight text-emerald-600 dark:text-emerald-400 tabular-nums">25:00</div>
+
+      <!-- Tree Species & Subject Tag -->
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <select id="focusTreeSpecies" onchange="setFocusTreeSpecies(this.value)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 font-bold outline-none">
+          <option value="pine">🌲 Pine Tree</option>
+          <option value="oak">🌳 Banyan Oak</option>
+          <option value="sakura">🌸 Sakura Tree</option>
+        </select>
+        <select id="focusTreeSubject" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 font-bold outline-none">
+          <option value="Biology">Biology</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Physics">Physics</option>
+          <option value="Revision">Full Revision</option>
+        </select>
+      </div>
+
+      <!-- Duration Presets + Custom Time -->
+      <div class="space-y-2">
+        <div class="flex justify-center gap-1.5">
+          <button onclick="setFocusMinutes(15)" data-fmin="15" class="fmin-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">15m</button>
+          <button onclick="setFocusMinutes(25)" data-fmin="25" class="fmin-btn px-3 py-1.5 rounded-xl bg-emerald-500 text-navy-950 text-xs font-extrabold">25m</button>
+          <button onclick="setFocusMinutes(45)" data-fmin="45" class="fmin-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">45m</button>
+          <button onclick="setFocusMinutes(60)" data-fmin="60" class="fmin-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">60m</button>
+        </div>
+        <div class="flex items-center gap-1.5 max-w-[230px] mx-auto">
+          <input id="focusCustomMinsInput" type="number" min="1" max="180" placeholder="Custom mins (1-180)"
+            onkeydown="if(event.key==='Enter') applyCustomFocusMinutes()"
+            class="flex-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-xs font-bold text-center outline-none focus:border-emerald-500" />
+          <button onclick="applyCustomFocusMinutes()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-emerald-500 hover:text-navy-950 text-xs font-extrabold transition">Set</button>
+        </div>
+      </div>
+
       <div class="flex gap-2">
-        <button onclick="toggleFocusTimer()" id="focusToggleBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-navy-950 font-black text-xs">Start Focus</button>
-        <button onclick="resetFocusTimer()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 font-bold text-xs">Reset</button>
+        <button onclick="toggleFocusTimer()" id="focusToggleBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs transition">Plant &amp; Start</button>
+        <button onclick="giveUpFocusTree()" id="focusGiveUpBtn" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold text-xs">Reset</button>
       </div>
-      <button onclick="toggleBrownNoise()" id="noiseToggleBtn" class="w-full py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 text-xs font-extrabold">
-        <i class="fa-solid fa-wave-square mr-1.5"></i>Enable Focus Ambient Sound (OFF)
+
+      <button onclick="toggleBrownNoise()" id="noiseToggleBtn" class="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 text-xs font-bold">
+        <i class="fa-solid fa-wave-square mr-1.5 text-emerald-500"></i>Focus Ambient Sound (OFF)
       </button>
+
+      <!-- Personal Forest Strip -->
+      <div class="pt-3 border-t border-slate-200 dark:border-white/10 text-left space-y-2">
+        <div class="flex items-center justify-between text-[11px] font-bold">
+          <span class="text-slate-600 dark:text-slate-300">🌿 Your Study Forest</span>
+          <span id="focusForestSummary" class="text-emerald-600 dark:text-emerald-400">0 trees • 0 mins</span>
+        </div>
+        <div id="focusForestGrid" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 min-h-[44px] items-center"></div>
+      </div>
     </div>
   </div>
 
@@ -1556,6 +1660,18 @@
           <textarea id="newCardBack" rows="2" placeholder="e.g., RuBisCO (PEPcase is only in Mesophyll cells!)"
             class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-white/10 outline-none focus:border-emerald-400"></textarea>
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="text-[11px] font-bold text-slate-400 uppercase">Hindi Front (Optional)</label>
+            <input id="newCardFrontHi" type="text" placeholder="हिन्दी में प्रश्न (वैकल्पिक)"
+              class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-white/10 outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-400 uppercase">Hindi Back (Optional)</label>
+            <input id="newCardBackHi" type="text" placeholder="हिन्दी में उत्तर (वैकल्पिक)"
+              class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-white/10 outline-none focus:border-emerald-400" />
+          </div>
+        </div>
         <div>
           <label class="text-[11px] font-bold text-slate-400 uppercase">Memory Tip / NCERT Page (Optional)</label>
           <input id="newCardTip" type="text" placeholder="e.g., NCERT Class 11 Photosynthesis"
@@ -1565,6 +1681,56 @@
       <div class="flex justify-end gap-2 pt-1">
         <button onclick="closeModal('addFlashcardModal')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-navy-800 text-xs font-bold">Cancel</button>
         <button onclick="saveCustomFlashcard()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 text-xs font-black">Save Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. PORTAL SETTINGS MODAL (Exam Date, Countdown, Defaults) -->
+  <div id="settingsModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[125] hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base flex items-center gap-2"><i class="fa-solid fa-gear text-emerald-500"></i> Study OS Settings</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Exam countdown roj auto-update hota hai — yahan customize karein</p>
+        </div>
+        <button onclick="closeModal('settingsModal')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Target Exam Name</label>
+          <input id="settingExamName" type="text" placeholder="e.g., NEET 2027"
+            class="mt-1 w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 font-bold outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Target Exam Date (Daily Auto Countdown)</label>
+          <input id="settingExamDate" type="date"
+            class="mt-1 w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 font-bold outline-none focus:border-emerald-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Default Focus (Mins)</label>
+            <input id="settingDefaultFocus" type="number" min="1" max="180"
+              class="mt-1 w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 font-bold outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Flashcard Language</label>
+            <select id="settingFcLang" class="mt-1 w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 font-bold outline-none">
+              <option value="en">English (EN)</option>
+              <option value="hi">हिन्दी (HI)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Theme Preference</label>
+          <select id="settingTheme" class="mt-1 w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 font-bold outline-none">
+            <option value="dark">Calm Dark Mode</option>
+            <option value="light">Clean Light Mode</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeModal('settingsModal')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+        <button onclick="savePortalSettings()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 text-xs font-extrabold">Save Settings</button>
       </div>
     </div>
   </div>
@@ -1681,6 +1847,9 @@
       theatreForcedLandscape: false,
       lectureFilter: "All",
       srsData: {},
+      focusForest: [],
+      settings: { examName: "NEET 2027", examDate: "2027-05-02", defaultFocusMins: 25 },
+      heatmapSubject: "All",
       lastResult: null,
       resultFilter: "all",
       activeFormulaTab: "Physics",
@@ -1936,15 +2105,53 @@
       return String(name || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "student";
     }
 
-    function guessSubjectFromText(testSubject, qText) {
-      const ts = String(testSubject || "").toLowerCase();
-      if (ts.includes("bio") || ts.includes("botany") || ts.includes("zoology")) return "Biology";
-      if (ts.includes("phys")) return "Physics";
-      if (ts.includes("chem")) return "Chemistry";
-      const s = String(qText || "").toLowerCase();
-      if (/\b(dna|rna|enzyme|cell|mitosis|meiosis|hormone|plant|phloem|xylem|nephron|neuron|gene|allele|atp|chlorophyll|bacteria|fungi|virus|species|kingdom|blood|heart|lung|embryo|ovule|pollen|placenta|codon|operon)\b/.test(s)) return "Biology";
-      if (/\b(molar|molal|alkane|alkene|benzene|acid|base|ph\b|enthalpy|entropy|orbital|hybridis|hybridiz|isomer|reagent|oxidation|reduction|ligand|coordination|kinetics|equilibrium|iupac|aldehyde|ketone|ester|amine|phenol|halogen|electronegativ)\b/.test(s)) return "Chemistry";
-      return "Physics";
+    function normalizeSubjectName(raw) {
+      const s = String(raw || "").toLowerCase();
+      if (!s) return "";
+      const hasBio = /bio|botany|zoology|जीव/.test(s);
+      const hasPhy = /phys|भौतिक/.test(s);
+      const hasChem = /chem|रसायन/.test(s);
+      const count = (hasBio ? 1 : 0) + (hasPhy ? 1 : 0) + (hasChem ? 1 : 0);
+      if (count !== 1) return ""; // Multi-subject or full mock -> classify per question
+      if (hasBio) return "Biology";
+      if (hasPhy) return "Physics";
+      if (hasChem) return "Chemistry";
+      return "";
+    }
+
+    function guessSubjectFromText(testSubject, qText, qObj = null, qIndex = -1, totalQs = 0) {
+      // 1. Trust explicit per-question subject/section if available
+      if (qObj) {
+        const direct = normalizeSubjectName(qObj.subject || qObj.section || qObj.sub || "");
+        if (direct) return direct;
+      }
+      // 2. Trust testSubject ONLY if it is strictly a single-subject test (not PCB / Full Mock)
+      const singleTestSub = normalizeSubjectName(testSubject);
+      if (singleTestSub) return singleTestSub;
+
+      // 3. Bilingual (English + Hindi) keyword scoring
+      const s = (String(qText || "") + " " + String(qObj?.explanation || "")).toLowerCase();
+      const scoreMatches = (regex) => (s.match(regex) || []).length;
+
+      const bioScore = scoreMatches(/\b(dna|rna|enzyme|cell|mitosis|meiosis|hormone|plant|phloem|xylem|nephron|neuron|gene|allele|atp|chlorophyll|bacteria|fungi|virus|species|kingdom|blood|heart|lung|embryo|ovule|pollen|placenta|codon|operon|chromosome|ribosome|mitochondria|chloroplast|tissue|stomata|photosynthesis|respiration|digestion|excretion|ecosystem|biodiversity|antibody|antigen|vaccine|taxonomy|bryophyte|pteridophyte|angiosperm|gymnosperm|mammal|arthropod|chordate)\b|कोशिका|एंजाइम|हार्मोन|पादप|जीन|रक्त|हृदय|नेफ्रॉन|न्यूरॉन|प्रकाश संश्लेषण|भ्रूण|पराग|गुणसूत्र|डीएनए|आरएनए|जीवाणु|कवक|विषाणु|ऊतक|पारितंत्र|उत्सर्जन|पाचन/gi);
+
+      const chemScore = scoreMatches(/\b(molar|molal|mole|moles|alkane|alkene|alkyne|benzene|acid|base|ph\b|poh\b|pka|enthalpy|entropy|gibbs|orbital|hybridis|hybridiz|isomer|reagent|oxidation|reduction|redox|ligand|coordination|kinetics|equilibrium|iupac|aldehyde|ketone|ester|amine|phenol|halogen|electronegativ|bond order|ionic|covalent|catalyst|polymer|titration|buffer|solubility|colligative|raoult|nernst|faraday|carbocation|nucleophile|electrophile|sn1|sn2|grignard|aldol|cannizzaro)\b|मोलर|मोलल|अम्ल|क्षार|संकरण|समावयवी|अभिकर्मक|लिगैंड|एल्डिहाइड|कीटोन|बेंजीन|ऑक्सीकरण|अपचयन|उत्प्रेरक|विलयन|अभिक्रिया|इलेक्ट्रॉन विन्यास|तत्व|धातु|अधातु/gi);
+
+      const phyScore = scoreMatches(/\b(velocity|acceleration|momentum|force|newton|friction|piston|cylinder|adiabatic|isothermal|monoatomic|diatomic|ideal gas|carnot|thermodynamic|resistance|resistor|capacitor|capacitance|inductor|magnetic|solenoid|toroid|lens|mirror|refraction|diffraction|interference|ydse|wavelength|frequency|photon|photoelectric|bohr|de broglie|nucleus|radioactive|half-life|diode|transistor|logic gate|torque|angular|inertia|gravitation|escape velocity|projectile|pulley|pendulum|spring|harmonic|doppler|decibel|viscosity|bernoulli|surface tension|young's modulus|electric field|potential|gauss|kirchhoff|wheatstone|galvanometer|transformer|lcr|rms|volt|ampere|ohm|tesla|joule|watt)\b|वेग|त्वरण|संवेग|बल|घर्षण|पिस्टन|सिलेंडर|रुद्धोष्म|समतापी|आदर्श गैस|मोनोआटोमिक|प्रतिरोध|संधारित्र|चुंबकीय|लेंस|दर्पण|अपवर्तन|विवर्तन|व्यतिकरण|तरंगदैर्ध्य|आवृत्ति|फोटॉन|नाभिक|डायोड|ट्रांजिस्टर|बलाघूर्ण|जड़त्व|गुरुत्वाकर्षण|पलायन वेग|लोलक|स्प्रिंग|श्यानता|पृष्ठ तनाव|विद्युत क्षेत्र|विभव|ओम|वोल्ट|एम्पियर|जूल/gi);
+
+      if (phyScore > bioScore && phyScore > chemScore) return "Physics";
+      if (chemScore > bioScore && chemScore > phyScore) return "Chemistry";
+      if (bioScore > phyScore && bioScore > chemScore) return "Biology";
+
+      // 4. Standard NEET Full-Mock Positional Fallback (180-Q or 200-Q paper)
+      if (qIndex >= 0 && totalQs >= 160) {
+        const split1 = totalQs >= 195 ? 50 : 45;
+        const split2 = totalQs >= 195 ? 100 : 90;
+        if (qIndex < split1) return "Physics";
+        if (qIndex < split2) return "Chemistry";
+        return "Biology";
+      }
+      return phyScore >= chemScore && phyScore >= bioScore ? "Physics" : (chemScore >= bioScore ? "Chemistry" : "Biology");
     }
 
     function detectNeetQuestionType(text, matchPairs) {
@@ -2091,6 +2298,8 @@
           xp: appState.xp,
           lectures: appState.lectures.slice(0, 100),
           srsData: appState.srsData,
+          focusForest: (appState.focusForest || []).slice(0, 120),
+          settings: appState.settings,
           updatedAt: Date.now()
         });
       } catch (_) {}
@@ -2107,6 +2316,8 @@
       safeStorageSet("neet_xp_v1", String(appState.xp || 0));
       safeStorageSet("neet_lectures_v1", JSON.stringify(appState.lectures));
       safeStorageSet("neet_srs_v1", JSON.stringify(appState.srsData));
+      safeStorageSet("neet_focus_forest_v1", JSON.stringify(appState.focusForest || []));
+      safeStorageSet("neet_settings_v1", JSON.stringify(appState.settings || {}));
     }
 
     function hydrateFromCloudDoc(docData) {
@@ -2121,6 +2332,10 @@
       if (typeof docData.xp === "number") appState.xp = Math.max(appState.xp, docData.xp);
       if (Array.isArray(docData.lectures)) appState.lectures = docData.lectures;
       if (docData.srsData && typeof docData.srsData === "object") appState.srsData = { ...appState.srsData, ...docData.srsData };
+      if (Array.isArray(docData.focusForest)) appState.focusForest = docData.focusForest;
+      if (docData.settings && typeof docData.settings === "object") {
+        appState.settings = { ...appState.settings, ...docData.settings };
+      }
     }
 
     window.toggleForgotPinMode = (showForgot) => {
@@ -2360,10 +2575,51 @@
     }
 
     function updateCountdown() {
-      const neetDate = new Date("2027-05-02T14:00:00+05:30");
-      const diffDays = Math.max(0, Math.ceil((neetDate - new Date()) / (1000 * 60 * 60 * 24)));
-      document.getElementById("countdownText").textContent = `${diffDays} Days`;
+      const dateStr = (appState.settings && appState.settings.examDate) ? appState.settings.examDate : "2027-05-02";
+      const examName = (appState.settings && appState.settings.examName) ? appState.settings.examName : "NEET 2027";
+      const target = new Date(`${dateStr}T14:00:00+05:30`);
+      const now = new Date();
+      const diffDays = isNaN(target.getTime()) ? 0 : Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+      const cdEl = document.getElementById("countdownText");
+      const lblEl = document.getElementById("countdownExamLabel");
+      if (cdEl) cdEl.textContent = `${diffDays} Days`;
+      if (lblEl) lblEl.textContent = examName;
     }
+
+    window.openSettingsModal = () => {
+      const s = appState.settings || {};
+      const en = document.getElementById("settingExamName");
+      const ed = document.getElementById("settingExamDate");
+      const df = document.getElementById("settingDefaultFocus");
+      const fl = document.getElementById("settingFcLang");
+      const th = document.getElementById("settingTheme");
+      if (en) en.value = s.examName || "NEET 2027";
+      if (ed) ed.value = s.examDate || "2027-05-02";
+      if (df) df.value = String(s.defaultFocusMins || 25);
+      if (fl) fl.value = fcState.lang || "en";
+      if (th) th.value = document.documentElement.classList.contains("dark") ? "dark" : "light";
+      openModal("settingsModal");
+    };
+
+    window.savePortalSettings = () => {
+      const examName = (document.getElementById("settingExamName")?.value || "").trim() || "NEET 2027";
+      const examDate = document.getElementById("settingExamDate")?.value || "2027-05-02";
+      const defaultFocusMins = Math.max(1, Math.min(180, parseInt(document.getElementById("settingDefaultFocus")?.value || "25", 10) || 25));
+      const fcLang = document.getElementById("settingFcLang")?.value === "hi" ? "hi" : "en";
+      const themePref = document.getElementById("settingTheme")?.value === "light" ? "light" : "dark";
+
+      appState.settings = { examName, examDate, defaultFocusMins };
+      safeStorageSet("neet_theme", themePref);
+      document.documentElement.classList.toggle("dark", themePref !== "light");
+      updateThemeBtn();
+      setFlashcardLang(fcLang);
+      if (!focusState.running) setFocusMinutes(defaultFocusMins);
+      updateCountdown();
+      persistLocalData();
+      syncStudentProfileToCloud();
+      closeModal("settingsModal");
+      showToast("Settings saved & synced!", "success");
+    };
 
     function updateDailyStreakAndQuote() {
       const quotes = [
@@ -2765,6 +3021,8 @@
       const params = new URLSearchParams({
         rel: "0",
         modestbranding: "1",
+        iv_load_policy: "3",
+        cc_load_policy: "0",
         playsinline: "1",
         fs: "1",
         enablejsapi: "1"
@@ -3724,7 +3982,7 @@
         const chosen = runner.responses[i];
         const correctIdx = typeof q.answer === "number" ? q.answer : 0;
         const qType = detectNeetQuestionType(q.question, q.matchPairs);
-        const qSub = guessSubjectFromText(runner.test.subject, q.question);
+        const qSub = guessSubjectFromText(runner.test.subject, q.question, q, i, qs.length);
         if (!typeStats[qType]) typeStats[qType] = { c: 0, w: 0, s: 0 };
 
         let status = "skipped";
@@ -4103,6 +4361,212 @@
           `;
         }).join("");
       }
+
+      renderForensicAnalyzer(mySubs);
+      renderWeakChapterHeatmap();
+    }
+
+    window.openForensicsView = () => {
+      navigateTo("ranks");
+      setTimeout(() => {
+        const el = document.getElementById("forensicsSection");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
+    };
+
+    function renderForensicAnalyzer(mySubs) {
+      const statsGrid = document.getElementById("forensicStatsGrid");
+      const rankCmp = document.getElementById("forensicRankCompare");
+      const subBars = document.getElementById("forensicSubjectBars");
+      const verdictBadge = document.getElementById("forensicVerdictBadge");
+      if (!statsGrid || !rankCmp || !subBars) return;
+
+      if (!mySubs || !mySubs.length) {
+        if (verdictBadge) {
+          verdictBadge.textContent = "Awaiting Mock Data";
+          verdictBadge.className = "px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-500";
+        }
+        statsGrid.innerHTML = `
+          <div class="col-span-2 sm:col-span-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-center space-y-2">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Negative Marking Forensic report unlock karne ke liye kam se kam 1 mock test dein.</p>
+            <button onclick="openSeriesDirectory()" class="px-4 py-2 rounded-xl bg-emerald-500 text-navy-950 font-extrabold text-xs">Attempt a Mock Test →</button>
+          </div>
+        `;
+        rankCmp.innerHTML = `<p class="text-slate-500 dark:text-slate-400">Har galat attempt par -1 direct cut aur +4 missed mila kar total <strong>5 marks</strong> ka loss hota hai. Test dene ke baad yahan live AIR impact dikhega.</p>`;
+        renderForensicSubjectBarsFromBookmarks(subBars);
+        return;
+      }
+
+      const totalWrong = mySubs.reduce((a, s) => a + (Number(s.wrong) || 0), 0);
+      const totalCorrect = mySubs.reduce((a, s) => a + (Number(s.correct) || 0), 0);
+      const totalNegMarks = totalWrong; // -1 per wrong
+      const totalOppLoss = totalWrong * 5; // -1 penalty + 4 missed
+      const avgWrongPerTest = (totalWrong / mySubs.length).toFixed(1);
+
+      // Normalized / 720 Current vs Zero-Guess Score
+      const normActuals = mySubs.map((s) => s.maxScore ? Math.max(0, Math.min(720, Math.round((s.score / s.maxScore) * 720))) : 0);
+      const normZeroGuess = mySubs.map((s) => {
+        const zgScore = (Number(s.correct) || 0) * 4;
+        return s.maxScore ? Math.max(0, Math.min(720, Math.round((zgScore / s.maxScore) * 720))) : 0;
+      });
+      const avgActual720 = Math.round(normActuals.reduce((a, b) => a + b, 0) / normActuals.length);
+      const avgZeroGuess720 = Math.round(normZeroGuess.reduce((a, b) => a + b, 0) / normZeroGuess.length);
+      const savedPerTest720 = Math.max(0, avgZeroGuess720 - avgActual720);
+      const overallAcc = (totalCorrect + totalWrong) > 0 ? Math.round((totalCorrect / (totalCorrect + totalWrong)) * 100) : 0;
+
+      if (verdictBadge) {
+        if (overallAcc >= 88) {
+          verdictBadge.textContent = "Sniper Control";
+          verdictBadge.className = "px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-extrabold";
+        } else if (overallAcc >= 75) {
+          verdictBadge.textContent = "Moderate Guessing";
+          verdictBadge.className = "px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[11px] font-extrabold";
+        } else {
+          verdictBadge.textContent = "High Negative Bleed";
+          verdictBadge.className = "px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[11px] font-extrabold";
+        }
+      }
+
+      statsGrid.innerHTML = `
+        <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20">
+          <p class="text-[10px] font-bold uppercase text-rose-600 dark:text-rose-400">Direct -1 Lost</p>
+          <p class="text-xl font-black text-rose-600 dark:text-rose-400 mt-0.5">-${totalNegMarks}</p>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400">${avgWrongPerTest} wrong / test</p>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
+          <p class="text-[10px] font-bold uppercase text-amber-600 dark:text-amber-400">Potential Swing</p>
+          <p class="text-xl font-black text-amber-600 dark:text-amber-400 mt-0.5">${totalOppLoss}</p>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400">Total marks at stake</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <p class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">Avg Actual /720</p>
+          <p class="text-xl font-black mt-0.5">${avgActual720}</p>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400">Accuracy ${overallAcc}%</p>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+          <p class="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">Zero-Guess /720</p>
+          <p class="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5">${avgZeroGuess720}</p>
+          <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">+${savedPerTest720} marks saved</p>
+        </div>
+      `;
+
+      const bandActual = estimateAirBand(avgActual720);
+      const bandZero = estimateAirBand(avgZeroGuess720);
+      rankCmp.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold text-slate-700 dark:text-slate-200">Estimated AIR Impact (If doubtful guesses were skipped):</span>
+          <span class="font-extrabold text-emerald-600 dark:text-emerald-400">${bandActual.air} → ${bandZero.air}</span>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+          ${overallAcc < 78
+            ? `Aapka accuracy ${overallAcc}% hai — 50-50 doubtful options skip karne se har mock me lagbhag +${savedPerTest720} marks bach sakte hain.`
+            : `Badhiya control! Ab Mistake Vault ke weak chapters revise karke accuracy 90%+ le jayein.`}
+        </p>
+      `;
+
+      renderForensicSubjectBarsFromBookmarks(subBars, mySubs);
+    }
+
+    function renderForensicSubjectBarsFromBookmarks(container, mySubs = []) {
+      const counts = { Biology: 0, Chemistry: 0, Physics: 0 };
+      (appState.bookmarks || []).forEach((b) => {
+        const s = b.subject || guessSubjectFromText("", b.question || "");
+        if (counts[s] !== undefined) counts[s]++;
+      });
+      (mySubs || []).forEach((s) => {
+        const w = Number(s.wrong) || 0;
+        if (s.testSubject && counts[s.testSubject] !== undefined) counts[s.testSubject] += w;
+      });
+      const maxVal = Math.max(1, counts.Biology, counts.Chemistry, counts.Physics);
+      const totalAll = counts.Biology + counts.Chemistry + counts.Physics;
+      if (totalAll === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400">Abhi koi subject-wise mistakes record nahi hain. Test dene ya Mistake Vault me save karne par yahan breakdown dikhega.</p>`;
+        return;
+      }
+      const colors = { Biology: "bg-emerald-500", Chemistry: "bg-amber-500", Physics: "bg-rose-500" };
+      container.innerHTML = ["Physics", "Chemistry", "Biology"].map((sub) => {
+        const val = counts[sub];
+        const pct = Math.round((val / maxVal) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span>${sub}</span>
+              <span class="text-slate-500 dark:text-slate-400">${val} error points</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full ${colors[sub]} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.setHeatmapSubject = (sub) => {
+      appState.heatmapSubject = sub;
+      renderWeakChapterHeatmap();
+    };
+
+    window.jumpToHeatmapChapter = (sub, hasMistakes) => {
+      if (hasMistakes) {
+        openMistakeVaultModal();
+      } else {
+        appState.activeSyllabusSub = sub;
+        navigateTo("syllabus");
+      }
+    };
+
+    function renderWeakChapterHeatmap() {
+      const grid = document.getElementById("weakChapterHeatmapGrid");
+      if (!grid) return;
+
+      document.querySelectorAll(".hm-sub-btn").forEach((b) => {
+        const active = b.dataset.hmsub === appState.heatmapSubject;
+        b.className = active
+          ? "hm-sub-btn px-3 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-navy-950"
+          : "hm-sub-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+      });
+
+      const subs = appState.heatmapSubject === "All" ? ["Biology", "Chemistry", "Physics"] : [appState.heatmapSubject];
+      const bookmarks = appState.bookmarks || [];
+      const cells = [];
+
+      subs.forEach((sub) => {
+        (NEET_SYLLABUS[sub] || []).forEach((ch) => {
+          const p = appState.syllabusProgress[ch.id] || {};
+          const doneCount = (p.ncert ? 1 : 0) + (p.pyq ? 1 : 0) + (p.rev ? 1 : 0);
+          // Keyword match against Mistake Vault
+          const words = ch.name.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length >= 4 && !["class", "plant", "basic", "human", "unit", "with"].includes(w));
+          let mistakeHits = 0;
+          bookmarks.forEach((bm) => {
+            if ((bm.subject || "") !== sub) return;
+            const qt = String(bm.question || "").toLowerCase();
+            if (words.some((w) => qt.includes(w))) mistakeHits++;
+          });
+
+          let toneClass = "bg-rose-500/12 border-rose-500/30 text-rose-700 dark:text-rose-300";
+          let statusLabel = "Weak";
+          if (doneCount === 3 && mistakeHits === 0) {
+            toneClass = "bg-emerald-500/12 border-emerald-500/30 text-emerald-700 dark:text-emerald-300";
+            statusLabel = "Strong";
+          } else if (doneCount >= 1 && mistakeHits < 2) {
+            toneClass = "bg-amber-500/12 border-amber-500/30 text-amber-700 dark:text-amber-300";
+            statusLabel = `${Math.round((doneCount / 3) * 100)}%`;
+          }
+
+          cells.push(`
+            <button onclick="jumpToHeatmapChapter('${sub}', ${mistakeHits > 0})"
+              class="text-left p-2.5 rounded-xl border ${toneClass} hover:brightness-110 transition flex flex-col justify-between gap-1.5">
+              <div class="flex items-center justify-between gap-1 text-[10px] font-bold opacity-80">
+                <span>${sub.slice(0, 3)} • Cl.${ch.cls}</span>
+                <span>${mistakeHits > 0 ? `${mistakeHits} err` : statusLabel}</span>
+              </div>
+              <p class="text-[11px] font-bold leading-snug line-clamp-2 text-slate-900 dark:text-slate-100">${escapeHtml(ch.name)}</p>
+            </button>
+          `);
+        });
+      });
+
+      grid.innerHTML = cells.join("");
     }
 
     // =========================================================================
@@ -4147,9 +4611,49 @@
       { id: "ncert_36", sub: "Physics", front: "Logic gate that gives HIGH (1) output ONLY when all inputs are LOW (0)?", back: "NOR Gate (Universal Gate along with NAND)", tip: "NCERT Class 12 • Semiconductor Electronics" }
     ];
 
+    const NCERT_CARDS_HI = {
+      ncert_1: { front: "C4 पौधों की बंडल शीथ (Bundle Sheath) कोशिकाओं में CO₂ का स्थिरीकरण कौन सा एंजाइम करता है?", back: "RuBisCO (PEPcase केवल मेसोफिल कोशिकाओं में होता है!)", tip: "NCERT कक्षा 11 • प्रकाश संश्लेषण" },
+      ncert_2: { front: "आवृतबीजी (Angiosperms) बनाम अनावृतबीजी (Gymnosperms) में भ्रूणपोष (Endosperm) की गुणिता (Ploidy) क्या होती है?", back: "आवृतबीजी: त्रिगुणित (3n) • अनावृतबीजी: अगुणित (n)", tip: "NCERT कक्षा 12 • पुष्पी पादपों में लैंगिक जनन" },
+      ncert_3: { front: "दूध निष्कासन (Milk ejection) बनाम दूध संश्लेषण (Milk synthesis) के लिए कौन सा हार्मोन उत्तरदायी है?", back: "निष्कासन: ऑक्सीटोसिन (पश्च पीयूष) • संश्लेषण: प्रोलैक्टिन (अग्र पीयूष)", tip: "NCERT कक्षा 11 • रासायनिक समन्वय" },
+      ncert_4: { front: "Taq पॉलीमरेज़ कहाँ से प्राप्त होता है और PCR में इसका उपयोग क्यों किया जाता है?", back: "Thermus aquaticus (जीवाणु) — उच्च ताप (~94°C) पर भी सक्रिय रहता है।", tip: "NCERT कक्षा 12 • जैव प्रौद्योगिकी के सिद्धांत" },
+      ncert_5: { front: "वायवीय श्वसन (Aerobic Respiration) में प्रति ग्लूकोज़ कुल शुद्ध ATP उत्पादन कितना होता है (NCERT)?", back: "38 ATP (शुद्ध लाभ) NCERT पाठ्यपुस्तक के अनुसार।", tip: "NCERT कक्षा 11 • पादप में श्वसन" },
+      ncert_6: { front: "कौन से कोशिकांग अंतःझिल्ली तंत्र (Endomembrane System) का हिस्सा नहीं हैं?", back: "माइटोकॉन्ड्रिया, क्लोरोप्लास्ट और परॉक्सीसोम (ER, गॉल्जी, लाइसोसोम, रसधानी इसका हिस्सा हैं)।", tip: "NCERT कक्षा 11 • कोशिका: जीवन की इकाई" },
+      ncert_7: { front: "सार्वत्रिक दाता (Universal Donor) और सार्वत्रिक ग्राही (Universal Recipient) रक्त समूह कौन से हैं?", back: "दाता: O नेगेटिव (O⁻) • ग्राही: AB पॉजिटिव (AB⁺)", tip: "NCERT कक्षा 11 • शरीर द्रव तथा परिसंचरण" },
+      ncert_8: { front: "लैक ओपेरॉन (Lac Operon) में प्रेरक (Inducer) का कार्य कौन करता है?", back: "ऐलोलैक्टोज़ / लैक्टोज़ (यह दमनकारी प्रोटीन को निष्क्रिय करता है)।", tip: "NCERT कक्षा 12 • वंशागति का आणविक आधार" },
+      ncert_9: { front: "नेफ्रॉन का कौन सा भाग जल के प्रति अपारगम्य (Impermeable) होता है?", back: "हेनले के लूप की आरोही भुजा (केवल विद्युत-अपघट्यों के लिए पारगम्य)।", tip: "NCERT कक्षा 11 • उत्सर्जी उत्पाद" },
+      ncert_10: { front: "चुकंदर व पत्तागोभी जैसे रोज़ेट पौधों में बोल्टिंग (Bolting) कौन सा पादप हार्मोन प्रेरित करता है?", back: "जिबरेलिन (Gibberellins - GA)", tip: "NCERT कक्षा 11 • पादप वृद्धि एवं परिवर्धन" },
+      ncert_11: { front: "आनुवंशिक कूट (Genetic Code) के 3 समापन कोडॉन (Stop Codons) कौन से हैं?", back: "UAA (Ochre), UAG (Amber), UGA (Opal)", tip: "NCERT कक्षा 12 • वंशागति का आणविक आधार" },
+      ncert_12: { front: "सभी पारितंत्रों में ऊर्जा का पिरामिड (Pyramid of Energy) कैसा होता है?", back: "सदैव सीधा (Always UPRIGHT — कभी उल्टा नहीं होता)।", tip: "NCERT कक्षा 12 • पारितंत्र" },
+      ncert_13: { front: "लुकास अभिकर्मक (Lucas Reagent) का संघटन क्या है और कौन सा अल्कोहल सबसे तेज़ क्रिया करता है?", back: "सांद्र HCl + निर्जल ZnCl₂ • 3° अल्कोहल तुरंत धुंधलापन देता है।", tip: "NCERT कक्षा 12 • अल्कोहल, फीनॉल एवं ईथर" },
+      ncert_14: { front: "XeF₄ का संकरण (Hybridization) और ज्यामितीय आकार क्या है?", back: "sp³d² संकरण • वर्ग समतलीय (Square Planar: 4 आबंध युग्म + 2 एकाकी युग्म)", tip: "NCERT कक्षा 11 • रासायनिक आबंधन" },
+      ncert_15: { front: "अम्लीय व क्षारीय माध्यम में एल्डिहाइड/कीटोन को सीधे एल्केन में कौन सा अभिकर्मक बदलता है?", back: "अम्लीय: क्लीमेंसन (Zn-Hg / HCl) • क्षारीय: वोल्फ-किशनर (NH₂NH₂ / KOH, ग्लाइकॉल)", tip: "NCERT कक्षा 12 • एल्डिहाइड एवं कीटोन" },
+      ncert_16: { front: "जलीय विलयन में मेथिलएमीनों की क्षारीय प्रबलता का क्रम क्या है?", back: "2° > 1° > 3° > NH₃  [(CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃]", tip: "NCERT कक्षा 12 • ऐमीन (अत्यंत महत्वपूर्ण PYQ!)" },
+      ncert_17: { front: "जलीय विलयन में एथिलएमीनों की क्षारीय प्रबलता का क्रम क्या है?", back: "2° > 3° > 1° > NH₃  [(C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂ > NH₃]", tip: "NCERT कक्षा 12 • ऐमीन" },
+      ncert_18: { front: "चक्रण-मात्र चुंबकीय आघूर्ण (Spin-only magnetic moment) का सूत्र क्या है?", back: "μ = √(n(n + 2)) BM, जहाँ n = अयुग्मित इलेक्ट्रॉनों की संख्या।", tip: "NCERT कक्षा 12 • d एवं f ब्लॉक तत्व" },
+      ncert_19: { front: "स्पेक्ट्रमीरासायनिक श्रेणी (Spectrochemical Series) में सबसे प्रबल लिगैंड कौन सा है?", back: "CO > CN⁻ > en > NH₃ > H₂O > F⁻ > Cl⁻ > Br⁻ > I⁻", tip: "NCERT कक्षा 12 • उपसहसंयोजन यौगिक" },
+      ncert_20: { front: "प्रथम कोटि अभिक्रिया के लिए अर्ध-आयु (t₁/₂) का सूत्र क्या है?", back: "t₁/₂ = 0.693 / k (प्रारंभिक सांद्रता [R]₀ से स्वतंत्र!)", tip: "NCERT कक्षा 12 • रासायनिक बलगतिकी" },
+      ncert_21: { front: "25°C बनाम 90°C पर शुद्ध जल का pH क्या होता है?", back: "25°C: pH = 7 • 90°C: pH < 7 (फिर भी उदासीन क्योंकि [H⁺] = [OH⁻]!)", tip: "NCERT कक्षा 11 • आयनिक साम्यावस्था" },
+      ncert_22: { front: "1°, 2° और 3° ऐमीन में अंतर करने वाला परीक्षण कौन सा है?", back: "हिंसबर्ग परीक्षण (बेंजीनसल्फोनिल क्लोराइड, C₆H₅SO₂Cl)", tip: "NCERT कक्षा 12 • ऐमीन" },
+      ncert_23: { front: "गिब्स मुक्त ऊर्जा (Gibbs Free Energy) से स्वतःप्रवर्तित प्रक्रम की शर्त क्या है?", back: "ΔG = ΔH − TΔS < 0 (ऋणात्मक ΔG = स्वतःप्रवर्तित)", tip: "NCERT कक्षा 11 • ऊष्मागतिकी" },
+      ncert_24: { front: "K₄[Fe(CN)₆] के पूर्ण वियोजन के लिए वांट हॉफ गुणांक (i) का मान क्या है?", back: "i = 5 (4 K⁺ + 1 [Fe(CN)₆]⁴⁻)", tip: "NCERT कक्षा 12 • विलयन" },
+      ncert_25: { front: "पृथ्वी की सतह से पलायन वेग (Escape velocity) का सूत्र और मान क्या है?", back: "vₑ = √(2gR) = √(2GM/R) ≈ 11.2 km/s (पिंड के द्रव्यमान से स्वतंत्र!)", tip: "NCERT कक्षा 11 • गुरुत्वाकर्षण" },
+      ncert_26: { front: "गैस अणुओं के वर्ग माध्य मूल (rms), औसत और सर्वाधिक प्रायिक वेग में संबंध क्या है?", back: "v_rms > v_avg > v_mp  (√3 : √(8/π) : √2)", tip: "NCERT कक्षा 11 • गैसों का अणुगति सिद्धांत" },
+      ncert_27: { front: "विभवांतर V से त्वरित इलेक्ट्रॉन की डी-ब्रॉग्ली तरंगदैर्ध्य कितनी होती है?", back: "λ = 12.27 / √V Å", tip: "NCERT कक्षा 12 • विकिरण तथा द्रव्य की द्वैत प्रकृति" },
+      ncert_28: { front: "यंग के द्वि-झिरी प्रयोग (YDSE) में फ्रिंज चौड़ाई (β) का सूत्र क्या है?", back: "β = λD / d (अपवर्तनांक μ के माध्यम में, β' = β / μ)", tip: "NCERT कक्षा 12 • तरंग प्रकाशिकी" },
+      ncert_29: { front: "दर्पण सूत्र बनाम लेंस सूत्र (कार्तीय चिह्न परिपाटी) क्या है?", back: "दर्पण: 1/v + 1/u = 1/f  •  लेंस: 1/v − 1/u = 1/f", tip: "NCERT कक्षा 12 • किरण प्रकाशिकी" },
+      ncert_30: { front: "धारावाही वृत्ताकार लूप के केंद्र पर चुंबकीय क्षेत्र का सूत्र क्या है?", back: "B = μ₀ N I / (2R)", tip: "NCERT कक्षा 12 • गतिमान आवेश और चुंबकत्व" },
+      ncert_31: { front: "श्रेणी LCR परिपथ की अनुनादी आवृत्ति (Resonant frequency) क्या होती है?", back: "f₀ = 1 / (2π√(LC)) — अनुनाद पर Z = R (न्यूनतम) व शक्ति गुणांक cosφ = 1।", tip: "NCERT कक्षा 12 • प्रत्यावर्ती धारा" },
+      ncert_32: { front: "आइंस्टीन का प्रकाश-विद्युत समीकरण (Photoelectric Equation) क्या है?", back: "K_max = hν − φ₀ = eV₀ (निरोधी विभव V₀ आवृत्ति पर निर्भर करता है, तीव्रता पर नहीं!)", tip: "NCERT कक्षा 12 • द्वैत प्रकृति" },
+      ncert_33: { front: "हाइड्रोजन-सदृश परमाणु की n-वीं बोर कक्षा की त्रिज्या और ऊर्जा का सूत्र क्या है?", back: "rₙ = 0.529 × (n²/Z) Å  •  Eₙ = −13.6 × (Z²/n²) eV", tip: "NCERT कक्षा 12 • परमाणु" },
+      ncert_34: { front: "समतापी (Isothermal) बनाम रुद्धोष्म (Adiabatic) प्रक्रम में किया गया कार्य क्या है?", back: "समतापी: nRT ln(V₂/V₁)  •  रुद्धोष्म: nR(T₁ − T₂) / (γ − 1)", tip: "NCERT कक्षा 11 • ऊष्मागतिकी" },
+      ncert_35: { front: "श्यान द्रव में गिरते गोले का सीमांत वेग (Terminal velocity) क्या होता है?", back: "vₜ = 2r²(ρ − σ)g / (9η)  (r² के अनुक्रमानुपाती)", tip: "NCERT कक्षा 11 • तरलों के यांत्रिक गुण" },
+      ncert_36: { front: "कौन सा लॉजिक गेट केवल तभी HIGH (1) आउटपुट देता है जब सभी इनपुट LOW (0) हों?", back: "NOR गेट (NAND के साथ सार्वत्रिक गेट)", tip: "NCERT कक्षा 12 • अर्धचालक इलेक्ट्रॉनिकी" }
+    };
+
     const fcState = {
       source: "ncert",
       subject: "All",
+      lang: safeStorageGet("neet_fc_lang_v1", "en"),
       index: 0,
       flipped: false,
       cloudPool: []
@@ -4239,14 +4743,19 @@
     function rebuildCloudFlashcardsPool() {
       const pool = [];
       const letters = ["A", "B", "C", "D"];
-      appState.tests.slice(0, 8).forEach((t) => {
-        (t.questions || []).slice(0, 20).forEach((q, i) => {
+      appState.tests.forEach((t) => {
+        const qs = t.questions || [];
+        qs.forEach((q, i) => {
           const ansIdx = typeof q.answer === "number" ? q.answer : 0;
+          const backEn = (q.options && q.options[ansIdx]) ? `${letters[ansIdx]}. ${q.options[ansIdx]}` : "Verified Answer";
+          const backHi = (q.options_hi && q.options_hi[ansIdx]) ? `${letters[ansIdx]}. ${q.options_hi[ansIdx]}` : "";
           pool.push({
             id: `cloud_${t.id}_${i}`,
-            sub: guessSubjectFromText(t.subject, q.question),
+            sub: guessSubjectFromText(t.subject, q.question, q, i, qs.length),
             front: q.question || "",
-            back: (q.options && q.options[ansIdx]) ? `${letters[ansIdx]}. ${q.options[ansIdx]}` : "Verified Answer",
+            front_hi: q.question_hi || "",
+            back: backEn,
+            back_hi: backHi,
             tip: q.explanation || `From ${t.title}`,
             img: q.image || ""
           });
@@ -4352,9 +4861,41 @@
       if (voiceViva.active) setTimeout(() => speakCurrentFlashcard(), 350);
     };
 
+    window.setFlashcardLang = (lang) => {
+      fcState.lang = lang === "hi" ? "hi" : "en";
+      safeStorageSet("neet_fc_lang_v1", fcState.lang);
+      renderFlashcard();
+      if (voiceViva.active) speakCurrentFlashcard();
+    };
+
+    function getFlashcardDisplayContent(card) {
+      if (fcState.lang === "hi") {
+        const builtIn = card.id && NCERT_CARDS_HI[card.id];
+        if (builtIn) return builtIn;
+        if (card.front_hi || card.back_hi) {
+          return {
+            front: card.front_hi || card.front || "",
+            back: card.back_hi || card.back || "",
+            tip: card.tip_hi || card.tip || ""
+          };
+        }
+        return {
+          front: appState.hiCache[card.front] || card.front || "",
+          back: appState.hiCache[card.back] || card.back || "",
+          tip: appState.hiCache[card.tip] || card.tip || "",
+          needsAsyncHi: true
+        };
+      }
+      return { front: card.front || "", back: card.back || "", tip: card.tip || "" };
+    }
+
     window.openAddFlashcardModal = () => {
       document.getElementById("newCardFront").value = "";
       document.getElementById("newCardBack").value = "";
+      const fh = document.getElementById("newCardFrontHi");
+      const bh = document.getElementById("newCardBackHi");
+      if (fh) fh.value = "";
+      if (bh) bh.value = "";
       document.getElementById("newCardTip").value = "";
       openModal("addFlashcardModal");
     };
@@ -4363,9 +4904,11 @@
       const sub = document.getElementById("newCardSub").value;
       const front = document.getElementById("newCardFront").value.trim();
       const back = document.getElementById("newCardBack").value.trim();
+      const front_hi = (document.getElementById("newCardFrontHi")?.value || "").trim();
+      const back_hi = (document.getElementById("newCardBackHi")?.value || "").trim();
       const tip = document.getElementById("newCardTip").value.trim();
       if (!front || !back) { showToast("Enter both Front & Back!", "warn"); return; }
-      appState.customCards.unshift({ id: "custom_fc_" + Date.now(), sub, front, back, tip });
+      appState.customCards.unshift({ id: "custom_fc_" + Date.now(), sub, front, back, front_hi, back_hi, tip });
       persistLocalData();
       syncStudentProfileToCloud();
       closeModal("addFlashcardModal");
@@ -4429,13 +4972,47 @@
       const card = deck[fcState.index];
       const key = getCardSrsKey(card);
 
+      const isHi = fcState.lang === "hi";
+      const enBtn = document.getElementById("fcLangEnBtn");
+      const hiBtn = document.getElementById("fcLangHiBtn");
+      if (enBtn && hiBtn) {
+        enBtn.className = !isHi ? "px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-navy-950 transition" : "px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300 transition";
+        hiBtn.className = isHi ? "px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-navy-950 transition" : "px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300 transition";
+      }
+      const tapLbl = document.getElementById("fcTapRevealLabel");
+      const recLbl = document.getElementById("fcRecallPrompt");
+      const verLbl = document.getElementById("fcVerifiedLabel");
+      const rateLbl = document.getElementById("fcRatePrompt");
+      if (tapLbl) tapLbl.innerHTML = isHi ? `<i class="fa-solid fa-rotate mr-1"></i>उत्तर देखें` : `<i class="fa-solid fa-rotate mr-1"></i>Tap to reveal`;
+      if (recLbl) recLbl.textContent = isHi ? "पलटने से पहले सही उत्तर याद करें" : "Recall the exact answer before flipping";
+      if (verLbl) verLbl.textContent = isHi ? "सही उत्तर" : "Verified Answer";
+      if (rateLbl) rateLbl.textContent = isHi ? "नीचे अपनी याददाश्त रेट करें" : "Rate your recall below";
+
+      const disp = getFlashcardDisplayContent(card);
       document.getElementById("fcCounter").textContent = `Card ${fcState.index + 1} / ${deck.length}`;
       document.getElementById("fcSrsDueTag").textContent = formatSrsStatusLabel(key);
       document.getElementById("fcSubjectTag").textContent = card.sub || "NEET";
-      document.getElementById("fcFrontText").textContent = card.front || "";
-      document.getElementById("fcBackText").textContent = card.back || "";
-      document.getElementById("fcTipText").textContent = card.tip || "";
+      document.getElementById("fcFrontText").textContent = disp.front;
+      document.getElementById("fcBackText").textContent = disp.back;
+      document.getElementById("fcTipText").textContent = disp.tip;
       document.getElementById("fcDeleteCustomBtn").classList.toggle("hidden", !card.isCustom);
+
+      if (isHi && disp.needsAsyncHi) {
+        const snapKey = key;
+        Promise.all([
+          translateToHindiCached(card.front),
+          translateToHindiCached(card.back),
+          card.tip ? translateToHindiCached(card.tip) : Promise.resolve("")
+        ]).then(([fHi, bHi, tHi]) => {
+          const curDeck = getActiveFlashcardDeck();
+          const curCard = curDeck[fcState.index % Math.max(1, curDeck.length)];
+          if (fcState.lang === "hi" && curCard && getCardSrsKey(curCard) === snapKey) {
+            document.getElementById("fcFrontText").textContent = fHi || card.front || "";
+            document.getElementById("fcBackText").textContent = bHi || card.back || "";
+            document.getElementById("fcTipText").textContent = tHi || card.tip || "";
+          }
+        }).catch(() => {});
+      }
 
       const imgEl = document.getElementById("fcFrontImg");
       if (card.img) { imgEl.src = card.img; imgEl.classList.remove("hidden"); } else { imgEl.classList.add("hidden"); }
@@ -4496,15 +5073,17 @@
       const card = deck[fcState.index % deck.length];
       window.speechSynthesis.cancel();
 
+      const disp = getFlashcardDisplayContent(card);
+      const isHi = fcState.lang === "hi";
       const textToSpeak = fcState.flipped
-        ? `Answer: ${card.back}. ${card.tip ? "Tip: " + card.tip : ""}`
-        : `Question: ${card.front}`;
+        ? (isHi ? `उत्तर: ${disp.back}` : `Answer: ${disp.back}. ${disp.tip ? "Tip: " + disp.tip : ""}`)
+        : (isHi ? `प्रश्न: ${disp.front}` : `Question: ${disp.front}`);
 
       const statusEl = document.getElementById("voiceVivaStatusText");
-      if (statusEl) statusEl.textContent = fcState.flipped ? "🔊 Reading Answer..." : "🔊 Reading Question...";
+      if (statusEl) statusEl.textContent = fcState.flipped ? (isHi ? "🔊 उत्तर पढ़ रहे हैं..." : "🔊 Reading Answer...") : (isHi ? "🔊 प्रश्न पढ़ रहे हैं..." : "🔊 Reading Question...");
 
       const utt = new SpeechSynthesisUtterance(textToSpeak);
-      utt.lang = "en-IN";
+      utt.lang = isHi ? "hi-IN" : "en-IN";
       utt.rate = 0.96;
       utt.onend = () => {
         if (voiceViva.active && voiceViva.hasMicSupport) {
@@ -4528,7 +5107,7 @@
         if (voiceViva.recognition) voiceViva.recognition.abort();
         const rec = new SR();
         voiceViva.recognition = rec;
-        rec.lang = "en-IN";
+        rec.lang = fcState.lang === "hi" ? "hi-IN" : "en-IN";
         rec.interimResults = false;
         rec.maxAlternatives = 1;
 
@@ -4939,8 +5518,89 @@
       if (c) c.getContext("2d").clearRect(0, 0, c.width, c.height);
     };
 
-    // --- DEEP FOCUS POMODORO + WEB AUDIO BROWN NOISE (SYNCED WITH LECTURE THEATRE) ---
-    const focusState = { seconds: 25 * 60, running: false, timerId: null, noiseOn: false, audioCtx: null, noiseNode: null };
+    // --- FOCUS TREE TIMER + PERSONAL FOREST + WEB AUDIO BROWN NOISE ---
+    const focusState = {
+      totalSeconds: 25 * 60,
+      seconds: 25 * 60,
+      running: false,
+      withered: false,
+      species: "pine",
+      timerId: null,
+      noiseOn: false,
+      audioCtx: null,
+      noiseNode: null
+    };
+
+    function getFocusTreeSvg(progressPct, species, withered) {
+      if (withered) {
+        return `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <ellipse cx="50" cy="86" rx="30" ry="7" fill="#78350f" opacity="0.45"/>
+          <path d="M50 84 Q49 62 42 48 M46 66 L34 58 M48 58 L60 52" stroke="#92400e" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="35" cy="82" r="2.5" fill="#b45309" opacity="0.7"/><circle cx="64" cy="83" r="2" fill="#b45309" opacity="0.6"/>
+        </svg>`;
+      }
+      const palette = {
+        pine: { c1: "#059669", c2: "#10b981", c3: "#34d399" },
+        oak: { c1: "#15803d", c2: "#22c55e", c3: "#4ade80" },
+        sakura: { c1: "#db2777", c2: "#f472b6", c3: "#fbcfe8" }
+      }[species] || { c1: "#059669", c2: "#10b981", c3: "#34d399" };
+
+      if (progressPct < 5) {
+        return `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <ellipse cx="50" cy="84" rx="30" ry="7" fill="#78350f" opacity="0.5"/>
+          <ellipse cx="50" cy="79" rx="6" ry="8" fill="#d97706"/>
+          <path d="M50 72 Q54 66 58 68" stroke="#10b981" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (progressPct < 30) {
+        return `<svg viewBox="0 0 100 100" class="w-full h-full tree-sway">
+          <ellipse cx="50" cy="85" rx="30" ry="7" fill="#78350f" opacity="0.45"/>
+          <path d="M50 84 L50 56" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="40" cy="56" rx="10" ry="5" transform="rotate(-25 40 56)" fill="${palette.c2}"/>
+          <ellipse cx="60" cy="54" rx="10" ry="5" transform="rotate(25 60 54)" fill="${palette.c3}"/>
+        </svg>`;
+      }
+      if (progressPct < 65) {
+        return `<svg viewBox="0 0 100 100" class="w-full h-full tree-sway">
+          <ellipse cx="50" cy="86" rx="32" ry="7" fill="#78350f" opacity="0.45"/>
+          <rect x="46" y="58" width="8" height="27" rx="3" fill="#92400e"/>
+          ${species === "pine"
+            ? `<polygon points="50,26 26,64 74,64" fill="${palette.c1}"/><polygon points="50,18 32,48 68,48" fill="${palette.c2}"/>`
+            : `<circle cx="50" cy="46" r="20" fill="${palette.c1}"/><circle cx="38" cy="52" r="13" fill="${palette.c2}"/><circle cx="62" cy="52" r="13" fill="${palette.c3}"/>`}
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 100 100" class="w-full h-full tree-sway">
+        <ellipse cx="50" cy="87" rx="34" ry="7" fill="#78350f" opacity="0.45"/>
+        <rect x="45" y="60" width="10" height="26" rx="3" fill="#92400e"/>
+        ${species === "pine"
+          ? `<polygon points="50,14 22,66 78,66" fill="${palette.c1}"/><polygon points="50,10 27,50 73,50" fill="${palette.c2}"/><polygon points="50,8 34,34 66,34" fill="${palette.c3}"/>`
+          : `<circle cx="50" cy="40" r="24" fill="${palette.c1}"/><circle cx="34" cy="49" r="16" fill="${palette.c2}"/><circle cx="66" cy="49" r="16" fill="${palette.c2}"/><circle cx="50" cy="30" r="15" fill="${palette.c3}"/>`}
+        <circle cx="24" cy="24" r="2" fill="#fde047"/><circle cx="78" cy="28" r="2.2" fill="#fde047"/><circle cx="74" cy="14" r="1.5" fill="#fde047"/>
+      </svg>`;
+    }
+
+    function renderFocusForest() {
+      const forest = appState.focusForest || [];
+      const totalMins = forest.reduce((a, t) => a + (Number(t.mins) || 25), 0);
+      const hc = document.getElementById("headerForestCount");
+      if (hc) hc.textContent = String(forest.length);
+      const sum = document.getElementById("focusForestSummary");
+      if (sum) sum.textContent = `${forest.length} trees • ${totalMins} mins`;
+      const grid = document.getElementById("focusForestGrid");
+      if (!grid) return;
+      if (!forest.length) {
+        grid.innerHTML = `<span class="text-[11px] text-slate-400">Complete your first focus timer to plant your first tree 🌲</span>`;
+        return;
+      }
+      const emojiMap = { pine: "🌲", oak: "🌳", sakura: "🌸" };
+      grid.innerHTML = forest.slice(0, 32).map((t) => `
+        <span title="${escapeHtml(t.subject || "Study")} • ${t.mins || 25}m"
+          class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-[11px] font-bold">
+          <span>${emojiMap[t.species] || "🌲"}</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">${t.mins || 25}m</span>
+        </span>
+      `).join("");
+    }
 
     function renderFocusClocks() {
       const m = Math.floor(focusState.seconds / 60);
@@ -4950,21 +5610,92 @@
       const c2 = document.getElementById("theatreFocusClock");
       if (c1) c1.textContent = txt;
       if (c2) c2.textContent = txt;
+
+      const pct = focusState.totalSeconds > 0
+        ? Math.max(0, Math.min(100, Math.round(((focusState.totalSeconds - focusState.seconds) / focusState.totalSeconds) * 100)))
+        : 0;
+      const ring = document.getElementById("focusTreeProgressRing");
+      if (ring) {
+        const circ = 339.3;
+        ring.style.strokeDashoffset = String(circ - (circ * pct) / 100);
+        ring.style.stroke = focusState.withered ? "#f43f5e" : "#10b981";
+      }
+      const art = document.getElementById("focusTreeArt");
+      if (art) art.innerHTML = getFocusTreeSvg(pct, focusState.species, focusState.withered);
+
+      const stageLbl = document.getElementById("focusStageLabel");
+      if (stageLbl) {
+        if (focusState.withered) stageLbl.textContent = "🥀 Tree withered — reset and try again!";
+        else if (!focusState.running && pct === 0) stageLbl.textContent = "Plant a seed & stay focused to grow your tree";
+        else if (pct < 30) stageLbl.textContent = `🌱 Sprouting (${pct}%) — keep studying!`;
+        else if (pct < 65) stageLbl.textContent = `🌿 Growing strong (${pct}%) — don't quit now!`;
+        else stageLbl.textContent = `🌲 Almost full grown (${pct}%) — finish strong!`;
+      }
+
       const b1 = document.getElementById("focusToggleBtn");
       const b2 = document.getElementById("theatreFocusToggleBtn");
-      if (b1) b1.textContent = focusState.running ? "Pause Focus" : "Start Focus";
+      const gBtn = document.getElementById("focusGiveUpBtn");
+      if (b1) b1.textContent = focusState.running ? "Pause" : (pct > 0 && !focusState.withered ? "Resume" : "Plant & Start");
       if (b2) b2.textContent = focusState.running ? "Pause" : "Start";
+      if (gBtn) gBtn.textContent = focusState.running ? "Give Up" : "Reset";
+
+      document.querySelectorAll(".fmin-btn").forEach((b) => {
+        const active = Number(b.dataset.fmin) === Math.round(focusState.totalSeconds / 60);
+        b.className = active
+          ? "fmin-btn px-3 py-1.5 rounded-xl bg-emerald-500 text-navy-950 text-xs font-extrabold"
+          : "fmin-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold";
+      });
+      renderFocusForest();
     }
 
-    window.openFocusModal = () => { renderFocusClocks(); openModal("focusModal"); };
-    window.setFocusMinutes = (mins) => {
-      if (focusState.timerId) clearInterval(focusState.timerId);
-      focusState.running = false;
-      focusState.seconds = mins * 60;
+    window.setFocusTreeSpecies = (sp) => {
+      focusState.species = sp || "pine";
       renderFocusClocks();
     };
-    window.resetFocusTimer = () => window.setFocusMinutes(25);
+
+    window.openFocusModal = () => { renderFocusClocks(); openModal("focusModal"); };
+
+    window.setFocusMinutes = (mins) => {
+      const safeMins = Math.max(1, Math.min(180, Math.round(Number(mins) || 25)));
+      if (focusState.timerId) clearInterval(focusState.timerId);
+      focusState.running = false;
+      focusState.withered = false;
+      focusState.totalSeconds = safeMins * 60;
+      focusState.seconds = safeMins * 60;
+      renderFocusClocks();
+    };
+
+    window.applyCustomFocusMinutes = () => {
+      const inp = document.getElementById("focusCustomMinsInput");
+      const val = parseInt(inp?.value || "", 10);
+      if (!val || val < 1 || val > 180) {
+        showToast("Enter custom focus time between 1 and 180 minutes.", "warn");
+        return;
+      }
+      window.setFocusMinutes(val);
+      if (inp) inp.value = "";
+      showToast(`🌲 Focus timer set to ${val} minutes!`, "info");
+    };
+
+    window.resetFocusTimer = () => window.setFocusMinutes(Math.round(focusState.totalSeconds / 60) || 25);
+
+    window.giveUpFocusTree = () => {
+      if (focusState.running) {
+        clearInterval(focusState.timerId);
+        focusState.running = false;
+        focusState.withered = true;
+        renderFocusClocks();
+        showToast("🥀 Focus broken — your tree withered. Tap Reset to plant again.", "warn");
+      } else {
+        window.resetFocusTimer();
+      }
+    };
+
     window.toggleFocusTimer = () => {
+      if (focusState.withered) {
+        focusState.withered = false;
+        focusState.seconds = focusState.totalSeconds;
+      }
       if (focusState.running) {
         clearInterval(focusState.timerId);
         focusState.running = false;
@@ -4976,9 +5707,22 @@
           if (focusState.seconds <= 0) {
             clearInterval(focusState.timerId);
             focusState.running = false;
+            const plantedMins = Math.round(focusState.totalSeconds / 60) || 25;
+            const sub = document.getElementById("focusTreeSubject")?.value || "Study";
+            appState.focusForest = appState.focusForest || [];
+            appState.focusForest.unshift({
+              id: "tree_" + Date.now(),
+              species: focusState.species,
+              subject: sub,
+              mins: plantedMins,
+              plantedAt: Date.now()
+            });
+            persistLocalData();
+            syncStudentProfileToCloud();
             playGentleBeep(660, 0.4);
-            awardXp(25, "Pomodoro Deep Focus Completed!");
-            focusState.seconds = 25 * 60;
+            const focusXp = Math.max(10, Math.min(90, Math.round(plantedMins * 0.9)));
+            awardXp(focusXp, `🌲 Focus Tree Planted (${plantedMins}m ${sub})!`);
+            focusState.seconds = focusState.totalSeconds;
             renderFocusClocks();
           }
         }, 1000);
@@ -5041,6 +5785,16 @@
       try { appState.syllabusProgress = JSON.parse(safeStorageGet("neet_syllabus_prog", "{}")) || {}; } catch (_) {}
       try { appState.lectures = JSON.parse(safeStorageGet("neet_lectures_v1", "[]")) || []; } catch (_) {}
       try { appState.srsData = JSON.parse(safeStorageGet("neet_srs_v1", "{}")) || {}; } catch (_) {}
+      try { appState.focusForest = JSON.parse(safeStorageGet("neet_focus_forest_v1", "[]")) || []; } catch (_) {}
+      try {
+        const sObj = JSON.parse(safeStorageGet("neet_settings_v1", "null"));
+        if (sObj && typeof sObj === "object") appState.settings = { ...appState.settings, ...sObj };
+      } catch (_) {}
+      if (appState.settings?.defaultFocusMins) {
+        const dm = Math.max(1, Math.min(180, parseInt(appState.settings.defaultFocusMins, 10) || 25));
+        focusState.totalSeconds = dm * 60;
+        focusState.seconds = dm * 60;
+      }
       appState.xp = parseInt(safeStorageGet("neet_xp_v1", "0"), 10) || 0;
     }
 
