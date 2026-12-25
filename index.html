@@ -706,31 +706,59 @@
           </p>
         </div>
 
-        <!-- Quick Lecture Notes Pad -->
+        <!-- Quick Lecture Notes + YouTube Live Chat Side Panel -->
         <div class="lg:col-span-4 glass-card rounded-3xl p-4 flex flex-col justify-between gap-3">
+          <!-- Clean 2-Tab Switcher: Notes | Live Chat -->
           <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-black flex items-center gap-1.5">
-                <i class="fa-solid fa-pen-to-square text-cyan-400"></i> Quick Lecture Notes
-              </h3>
-              <p id="lectureNotesStatus" class="text-[10px] text-slate-400">Auto-linked to current video</p>
+            <div class="inline-flex p-0.5 rounded-xl bg-slate-200 dark:bg-slate-800 border border-slate-300/60 dark:border-white/10">
+              <button onclick="setTheatreSideTab('notes')" id="btnSideTabNotes" class="px-3 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-navy-950 transition">
+                <i class="fa-solid fa-pen-to-square mr-1"></i>Notes
+              </button>
+              <button onclick="setTheatreSideTab('chat')" id="btnSideTabChat" class="px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300 transition flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Live Chat
+              </button>
             </div>
-            <div class="flex items-center gap-1">
-              <button onclick="insertNoteBullet()" title="Insert Timestamp Bullet" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-navy-800 text-[10px] font-bold">
+            <div id="notesHeaderActions" class="flex items-center gap-1">
+              <button onclick="insertNoteBullet()" title="Insert Timestamp Bullet" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-[10px] font-bold">
                 <i class="fa-solid fa-clock mr-0.5"></i>+Point
               </button>
-              <button onclick="copyLectureNotes()" title="Copy Notes" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-navy-800 text-[10px] font-bold">
+              <button onclick="copyLectureNotes()" title="Copy Notes" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-[10px] font-bold">
                 <i class="fa-solid fa-copy"></i>
               </button>
             </div>
+            <div id="chatHeaderActions" class="hidden items-center gap-1">
+              <button onclick="reloadYouTubeLiveChat()" title="Reload Live Chat" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-[10px] font-bold">
+                <i class="fa-solid fa-rotate-right"></i>
+              </button>
+              <a id="btnPopoutLiveChat" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" title="Open Direct YouTube Live Chat" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-500 dark:text-rose-400 text-[10px] font-extrabold">
+                Popout ↗
+              </a>
+            </div>
           </div>
 
-          <textarea id="lectureNotesPad" rows="10" placeholder="Write key formulas, NCERT lines, reactions, or shortcuts while watching..."
-            class="flex-1 w-full min-h-[200px] p-3 rounded-2xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-xs leading-relaxed outline-none focus:border-cyan-400 resize-none"></textarea>
+          <!-- Panel A: Quick Lecture Notes -->
+          <div id="theatreNotesPane" class="flex-1 flex flex-col gap-2.5">
+            <p id="lectureNotesStatus" class="text-[10px] text-slate-400">Auto-linked to current video</p>
+            <textarea id="lectureNotesPad" rows="10" placeholder="Write key formulas, NCERT lines, reactions, or shortcuts while watching..."
+              class="flex-1 w-full min-h-[220px] p-3 rounded-2xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-xs leading-relaxed outline-none focus:border-emerald-500 resize-none"></textarea>
+            <button onclick="saveLectureNotes()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs transition">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>Save Notes (Cloud Synced)
+            </button>
+          </div>
 
-          <button onclick="saveLectureNotes()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-navy-950 font-black text-xs shadow-md shadow-cyan-500/20 transition">
-            <i class="fa-solid fa-floppy-disk mr-1"></i>Save Notes (Cloud Synced)
-          </button>
+          <!-- Panel B: YouTube Official Live Chat Embed (For Live Classes) -->
+          <div id="theatreLiveChatPane" class="hidden flex-1 flex flex-col gap-2">
+            <div id="ytLiveChatEmpty" class="flex-1 min-h-[300px] rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-white/10 flex flex-col items-center justify-center p-4 text-center gap-2">
+              <span class="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-base"><i class="fa-solid fa-comments"></i></span>
+              <p class="text-xs font-extrabold">YouTube Live Class Chat</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Pehle koi YouTube Live class link play karein — live chat yahin load ho jayegi.</p>
+            </div>
+            <iframe id="ytLiveChatIframe" class="hidden w-full h-[340px] lg:h-[380px] rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-950"
+              referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write"></iframe>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
+              Live stream me message bhejne ke liye browser me YouTube signed-in hona chahiye. Agar phone par cookie block aaye toh upar <strong>Popout ↗</strong> tap karein.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -3236,7 +3264,76 @@
         pad.value = safeStorageGet(`neet_lec_note_${videoId}`, "");
         document.getElementById("lectureNotesStatus").textContent = "Unsaved video notes (click Save to add to library)";
       }
+      updateYouTubeLiveChatFrame();
     }
+
+    function buildYouTubeLiveChatUrl(videoId) {
+      const host = (window.location.hostname && window.location.protocol.startsWith("http"))
+        ? window.location.hostname
+        : "localhost";
+      const isDark = document.documentElement.classList.contains("dark");
+      const params = new URLSearchParams({
+        v: videoId,
+        embed_domain: host
+      });
+      if (isDark) params.set("dark_theme", "1");
+      return `https://www.youtube.com/live_chat?${params.toString()}`;
+    }
+
+    function updateYouTubeLiveChatFrame(forceReload = false) {
+      const vid = appState.activeVideoId;
+      const frame = document.getElementById("ytLiveChatIframe");
+      const empty = document.getElementById("ytLiveChatEmpty");
+      const pop = document.getElementById("btnPopoutLiveChat");
+      if (pop && vid) pop.href = `https://www.youtube.com/live_chat?is_popout=1&v=${encodeURIComponent(vid)}`;
+      if (!frame || !empty) return;
+      const chatPane = document.getElementById("theatreLiveChatPane");
+      if (!vid) {
+        frame.classList.add("hidden");
+        empty.classList.remove("hidden");
+        return;
+      }
+      // Only load iframe when Live Chat tab is visible (or force reloaded)
+      if (chatPane && !chatPane.classList.contains("hidden")) {
+        const nextUrl = buildYouTubeLiveChatUrl(vid);
+        if (forceReload || frame.dataset.loadedVid !== vid) {
+          frame.src = nextUrl;
+          frame.dataset.loadedVid = vid;
+        }
+        frame.classList.remove("hidden");
+        empty.classList.add("hidden");
+      }
+    }
+
+    window.setTheatreSideTab = (tab) => {
+      const isChat = tab === "chat";
+      document.getElementById("theatreNotesPane")?.classList.toggle("hidden", isChat);
+      document.getElementById("theatreLiveChatPane")?.classList.toggle("hidden", !isChat);
+      document.getElementById("notesHeaderActions")?.classList.toggle("hidden", isChat);
+      const chatActs = document.getElementById("chatHeaderActions");
+      if (chatActs) {
+        chatActs.classList.toggle("hidden", !isChat);
+        chatActs.classList.toggle("flex", isChat);
+      }
+      const bNotes = document.getElementById("btnSideTabNotes");
+      const bChat = document.getElementById("btnSideTabChat");
+      if (bNotes) bNotes.className = !isChat
+        ? "px-3 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-navy-950 transition"
+        : "px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300 transition";
+      if (bChat) bChat.className = isChat
+        ? "px-3 py-1 rounded-lg text-[11px] font-extrabold bg-rose-500 text-white transition flex items-center gap-1"
+        : "px-3 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300 transition flex items-center gap-1";
+      if (isChat) updateYouTubeLiveChatFrame();
+    };
+
+    window.reloadYouTubeLiveChat = () => {
+      if (!appState.activeVideoId) {
+        showToast("Pehle koi YouTube Live video play karein.", "info");
+        return;
+      }
+      updateYouTubeLiveChatFrame(true);
+      showToast("Live Chat refreshed!", "info");
+    };
 
     window.playYouTubeFromInput = () => {
       const rawUrl = document.getElementById("ytUrlInput").value.trim();
